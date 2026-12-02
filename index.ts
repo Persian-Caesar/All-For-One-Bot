@@ -37,15 +37,15 @@ import {
 } from "fs";
 import { PackageJson } from "./src/types/interfaces";
 import DiscordClient from "./src/classes/Client";
-import * as dotenv from "dotenv";
 import error from "./src/utils/error";
 import post from "./src/functions/post";
 
 // Add color to console messages.
 import "colors";
+import { configDotenv } from "dotenv";
 
 // Support .env args
-dotenv.config();
+configDotenv();
 
 // Load discord client
 const

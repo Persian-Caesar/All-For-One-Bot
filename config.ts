@@ -1,3 +1,7 @@
+import { configDotenv } from "dotenv";
+
+configDotenv()
+
 const config = {
     api: {
         // https://nekos.life/api/v2/endpoints
@@ -105,9 +109,9 @@ const config = {
         token: process.env.token || "", // Bot token.
         prefix: process.env.prefix || "", // Bot message command prefix.
         status: {
-            activity: JSON.parse(process.env.status_activity || "[]") || [], // Set bot status activity, you can change it. | You can use "{members}" variable to shows bot all users or {servers} to shows counts of all servers bot joined.
-            type: JSON.parse(process.env.status_type || "[]") || [], // Set bot status type and it"s can be: "Competing" | "Listening" | "Playing" | "Streaming" | "Watching" | "Custom"
-            presence: JSON.parse(process.env.status_presence || "[]") || [] // Set bot status presence and it"s can be: "online" | "dnd" | "idle" | "offline"
+            activity: JSON.parse(process.env.status_activity?.toString() || "[]") || [], // Set bot status activity, you can change it. | You can use "{members}" variable to shows bot all users or {servers} to shows counts of all servers bot joined.
+            type: JSON.parse(process.env.status_type?.toString() || "[]") || [], // Set bot status type and it"s can be: "Competing" | "Listening" | "Playing" | "Streaming" | "Watching" | "Custom"
+            presence: JSON.parse(process.env.status_presence?.toString() || "[]") || [] // Set bot status presence and it"s can be: "online" | "dnd" | "idle" | "offline"
         },
         noperms_invite: "https://discord.com/api/oauth2/authorize?scope=bot+applications.commands&client_id={clientId}", // Discord bot invite link with no permission.
         admin_invite: "https://discord.com/api/oauth2/authorize?scope=bot+applications.commands&client_id={clientId}&permissions=8", // Discord bot invite link with administrator permission.
@@ -126,7 +130,7 @@ const config = {
                     report: process.env.webhook_thread_report || "" // Id of thread for webhook to send users report messages.
                 }
             },
-            owners: JSON.parse(process.env.owners || "[]") || [] // Source owners.
+            owners: JSON.parse(process.env.owners?.toString() || "[]") || [] // Source owners.
         }
     }
 };

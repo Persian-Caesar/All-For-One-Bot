@@ -2,6 +2,7 @@ import {
     Client,
     ClientOptions,
     Collection,
+    GatewayIntentBits,
     Partials
 } from "discord.js";
 import { CommandType } from "../types/interfaces";
@@ -17,12 +18,12 @@ export default class DiscordClient extends Client {
         if (!options)
             options = {
                 intents: [
-                    "GuildBans",
-                    "GuildMembers",
-                    "GuildMessages",
-                    "GuildWebhooks",
-                    "Guilds",
-                    "MessageContent"
+                    GatewayIntentBits.GuildModeration,
+                    GatewayIntentBits.GuildMembers,
+                    GatewayIntentBits.GuildMessages,
+                    GatewayIntentBits.GuildWebhooks,
+                    GatewayIntentBits.Guilds,
+                    GatewayIntentBits.MessageContent
                 ],
                 partials: [
                     Partials.Channel,
