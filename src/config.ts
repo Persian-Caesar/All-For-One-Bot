@@ -30,12 +30,6 @@ const config = {
     presence: ["online"] as const
   },
 
-  webhook: {
-    url: process.env.webhook_url || "",
-    username: process.env.webhook_username || "Manager Bot",
-    avatar: process.env.webhook_avatar || ""
-  },
-
   owners: [] as string[], // Add your Discord user IDs here
 
   defaultLanguage: "en" as const

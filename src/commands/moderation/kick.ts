@@ -3,7 +3,8 @@ import {
   ApplicationCommandOptionType,
   PermissionsBitField,
   PermissionFlagsBits,
-  EmbedBuilder
+  EmbedBuilder,
+  GuildMember
 } from "discord.js";
 import { CommandType } from "../../types";
 import { getGuildLanguage, t } from "../../utils/i18n";
@@ -30,9 +31,9 @@ const command: CommandType = {
     if (!interaction.guild) return;
     const lang = await getGuildLanguage(client, interaction.guild.id);
 
-    const member = isSlash(interaction)
+    const member = (isSlash(interaction)
       ? interaction.options.getMember("user")
-      : interaction.mentions.members?.first();
+      : interaction.mentions.members?.first()) as GuildMember | null;
 
     if (!member) return reply(interaction, { content: t(lang, "invalidUser"), ephemeral: true });
 
