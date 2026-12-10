@@ -1,6 +1,6 @@
 import en from "../locales/en";
 import fa from "../locales/fa";
-import { Language } from "../types";
+import { Language } from "../models/Guild";
 import DiscordClient from "../classes/Client";
 import config from "../config";
 
@@ -11,10 +11,10 @@ export async function getGuildLanguage(
   client: DiscordClient,
   guildId?: string | null
 ): Promise<Language> {
-  if (!guildId || !client.db) return config.defaultLanguage;
+  if (!guildId || !client.isDatabaseReady) return config.defaultLanguage;
   try {
-    const settings = await client.db.get<{ language?: Language }>(`guilds.${guildId}`);
-    return settings?.language || config.defaultLanguage;
+    const g = await client.repos.guild.getOrCreate(guildId);
+    return g.language || config.defaultLanguage;
   } catch {
     return config.defaultLanguage;
   }

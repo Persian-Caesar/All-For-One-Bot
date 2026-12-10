@@ -1,35 +1,30 @@
-import { Collection, REST, Routes, ApplicationCommandType } from "discord.js";
+import { Collection, REST, Routes, ApplicationCommandType, PermissionsBitField } from "discord.js";
 import DiscordClient from "../../classes/Client";
 import { CommandType } from "../../types";
 import post from "../../utils/post";
 import error from "../../utils/error";
 
-/**
- * Holds commands and builds Discord API payloads for registration.
- */
 export default class CommandRegistry {
   readonly commands = new Collection<string, CommandType>();
 
-  register(command: CommandType): void {
+  register(command: CommandType) {
     if (this.commands.has(command.data.name)) {
       post(`Duplicate command "${command.data.name}" – overwriting`, "W");
     }
     this.commands.set(command.data.name, command);
   }
 
-  get(name: string): CommandType | undefined {
+  get(name: string) {
     return this.commands.get(name);
   }
 
-  findByAlias(alias: string): CommandType | undefined {
-    return this.commands.find((c) => c.aliases?.includes(alias));
+  resolve(nameOrAlias: string) {
+    return (
+      this.commands.get(nameOrAlias) ||
+      this.commands.find((c) => c.aliases?.includes(nameOrAlias))
+    );
   }
 
-  resolve(nameOrAlias: string): CommandType | undefined {
-    return this.get(nameOrAlias) || this.findByAlias(nameOrAlias);
-  }
-
-  /** Build REST body for application command registration */
   toAPIJSON() {
     return this.commands
       .filter((c) => c.only_slash !== false)
@@ -41,49 +36,35 @@ export default class CommandRegistry {
           dm_permission: c.data.dm_permission ?? false,
           nsfw: c.data.nsfw ?? false
         };
-
-        // Chat input needs description + options
         if (type === ApplicationCommandType.ChatInput) {
           body.description = c.data.description;
           body.options = c.data.options || [];
         }
-
         if (c.data.default_member_permissions) {
-          const bitfield =
-            typeof (c.data.default_member_permissions as any).bitfield !== "undefined"
-              ? (c.data.default_member_permissions as any).bitfield.toString()
-              : new (require("discord.js").PermissionsBitField)(
-                  c.data.default_member_permissions
-                ).bitfield.toString();
-          body.default_member_permissions = bitfield;
+          const bf = new PermissionsBitField(c.data.default_member_permissions as any);
+          body.default_member_permissions = bf.bitfield.toString();
         }
-
         return body;
       });
   }
 
-  async deploy(client: DiscordClient): Promise<void> {
-    if (!client.token || !client.user) {
-      post("Cannot deploy commands – client not ready", "E");
-      return;
-    }
-
+  async deploy(client: DiscordClient) {
+    if (!client.token || !client.user) return;
     const body = this.toAPIJSON();
     const rest = new REST({ version: "10" }).setToken(client.token);
-
     try {
       if (client.config.only_one_guild && client.config.serverId) {
         await rest.put(
           Routes.applicationGuildCommands(client.user.id, client.config.serverId),
           { body }
         );
-        post(`Deployed ${body.length} guild application commands`, "S");
+        post(`Deployed ${body.length} guild commands`, "S");
       } else {
         await rest.put(Routes.applicationCommands(client.user.id), { body });
-        post(`Deployed ${body.length} global application commands`, "S");
+        post(`Deployed ${body.length} global commands`, "S");
       }
     } catch (e) {
-      post("Application command deployment failed", "E");
+      post("Command deploy failed", "E");
       error(e);
     }
   }

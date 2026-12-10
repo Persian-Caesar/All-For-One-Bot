@@ -7,20 +7,9 @@ export interface AppConfig {
   only_one_guild: boolean;
   defaultLanguage: "en" | "fa";
   owners: string[];
-  /** Event names listed here are never registered */
   disabledEvents: string[];
-  source: {
-    database: {
-      type: "json" | "mysql" | "mongodb" | "sql";
-      mongoURL: string;
-      mysql: {
-        host: string;
-        user: string;
-        password: string;
-        database: string;
-      };
-    };
-  };
+  mongoUri: string;
+  nodeEnv: "development" | "production" | string;
   status: {
     activity: string[];
     type: ActivityType[];
@@ -41,19 +30,8 @@ const config: AppConfig = {
   defaultLanguage: "en",
   owners: [],
   disabledEvents: [],
-
-  source: {
-    database: {
-      type: (process.env.database_type as AppConfig["source"]["database"]["type"]) || "json",
-      mongoURL: process.env.database_mongoURL || "",
-      mysql: {
-        host: process.env.database_msql_host || "",
-        user: process.env.database_msql_user || "",
-        password: process.env.database_msql_password || "",
-        database: process.env.database_msql_database || ""
-      }
-    }
-  },
+  mongoUri: process.env.mongo_uri || process.env.MONGO_URI || "",
+  nodeEnv: process.env.node_env || process.env.NODE_ENV || "development",
 
   status: {
     activity: [

@@ -1,40 +1,39 @@
 import DiscordClient from "../../classes/Client";
-import { GuildSettings, Language } from "../../types";
+import { Language } from "../../models/Guild";
 import config from "../../config";
 
+/**
+ * Guild settings via MongoDB GuildRepository.
+ * No quick.db dependency.
+ */
 export default class GuildSettingsService {
   constructor(private client: DiscordClient) {}
 
-  private key(guildId: string) {
-    return `guilds.${guildId}`;
-  }
-
-  async get(guildId: string): Promise<GuildSettings> {
-    if (!this.client.db) {
-      return { language: config.defaultLanguage };
-    }
-    const data = await this.client.db.get<GuildSettings>(this.key(guildId));
-    return {
-      language: data?.language || config.defaultLanguage,
-      prefix: data?.prefix,
-      logChannel: data?.logChannel,
-      muteRole: data?.muteRole,
-      disabledEvents: data?.disabledEvents,
-      disabledCommands: data?.disabledCommands
-    };
+  async getLanguage(guildId: string): Promise<Language> {
+    if (!this.client.isDatabaseReady) return config.defaultLanguage;
+    const g = await this.client.repos.guild.getOrCreate(guildId);
+    return g.language || config.defaultLanguage;
   }
 
   async setLanguage(guildId: string, language: Language): Promise<void> {
-    if (!this.client.db) throw new Error("DATABASE_UNAVAILABLE");
-    const current = (await this.client.db.get<Record<string, unknown>>(this.key(guildId))) || {};
-    current.language = language;
-    await this.client.db.set(this.key(guildId), current);
+    if (!this.client.isDatabaseReady) throw new Error("DATABASE_UNAVAILABLE");
+    await this.client.repos.guild.setLanguage(guildId, language);
+  }
+
+  async getPrefix(guildId: string): Promise<string> {
+    if (!this.client.isDatabaseReady) return config.prefix;
+    const g = await this.client.repos.guild.getOrCreate(guildId);
+    return g.prefix || config.prefix;
   }
 
   async setPrefix(guildId: string, prefix: string): Promise<void> {
-    if (!this.client.db) throw new Error("DATABASE_UNAVAILABLE");
-    const current = (await this.client.db.get<Record<string, unknown>>(this.key(guildId))) || {};
-    current.prefix = prefix;
-    await this.client.db.set(this.key(guildId), current);
+    if (!this.client.isDatabaseReady) throw new Error("DATABASE_UNAVAILABLE");
+    await this.client.repos.guild.setPrefix(guildId, prefix);
+  }
+
+  async isCommandDisabled(guildId: string, commandName: string): Promise<boolean> {
+    if (!this.client.isDatabaseReady) return false;
+    const g = await this.client.repos.guild.findByGuildId(guildId);
+    return Boolean(g?.disabledCommands?.includes(commandName));
   }
 }

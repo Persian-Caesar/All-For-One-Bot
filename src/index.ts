@@ -1,12 +1,6 @@
 /**
- * Discord Manager Bot v1.1 — Modular core architecture
- *
- * Startup:
- * 1. Create client
- * 2. await initDatabase()
- * 3. loadCommands → registry
- * 4. loadEvents
- * 5. login
+ * Discord Manager Bot v1.2.0
+ * Phase 2: MongoDB data layer (no quick.db)
  */
 import "dotenv/config";
 import path from "path";
@@ -23,16 +17,14 @@ async function main() {
   post(
     clc.cyanBright(`${pkg.name} v${pkg.version}`) +
       "\n" +
-      clc.greenBright("Modular bilingual server management bot") +
-      "\n" +
-      `Languages: ${clc.yellow("English")} + ${clc.yellow("Persian")}`,
+      clc.greenBright("MongoDB data layer · bilingual management bot"),
     "W"
   );
 
-  post("Initializing database...", "I");
-  await client.initDatabase();
-  if (!client.isDatabaseReady) {
-    post("Continuing without database – settings use defaults", "W");
+  post("Connecting to MongoDB...", "I");
+  const dbOk = await client.initDatabase();
+  if (!dbOk) {
+    post("MongoDB unavailable – settings/cases will degrade gracefully", "W");
   }
 
   const cmdCount = loadCommands(client, path.join(__dirname, "commands"));
@@ -49,10 +41,18 @@ async function main() {
   try {
     await client.login(client.token);
   } catch (e) {
-    post("Login failed – check token / intents", "E");
+    post("Login failed", "E");
     error(e);
     process.exit(1);
   }
+
+  const shutdown = async (signal: string) => {
+    post(`Received ${signal}, shutting down...`, "I");
+    await client.shutdown();
+    process.exit(0);
+  };
+  process.once("SIGINT", () => shutdown("SIGINT"));
+  process.once("SIGTERM", () => shutdown("SIGTERM"));
 }
 
 process.on("unhandledRejection", (r) => error(r));

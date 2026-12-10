@@ -6,24 +6,17 @@ export default {
   ownerOnly: "This command is restricted to bot owners.",
   cooldown: "Please wait **{time}s** before using this command again.",
   invalidUser: "Please provide a valid user.",
-  invalidChannel: "Please provide a valid channel.",
-  invalidRole: "Please provide a valid role.",
   notInGuild: "This command can only be used in a server.",
   somethingWrong: "Something went wrong. Please try again later.",
   databaseUnavailable: "Database is currently unavailable. Please try again later.",
-
   pingTitle: "🏓 Pong!",
   botLatency: "Bot Latency",
   apiLatency: "API Latency",
-
   helpTitle: "📖 Help Menu",
   helpDescription: "Here are the available commands.\nUse `/{command}` or `{prefix}{command}`",
   helpFooter: "Total commands: {count} • Language: English",
-
   langSet: "Server language has been set to **English**.",
-  langCurrent: "Current server language: **English**",
   langInvalid: "Invalid language. Available: `en`, `fa`",
-
   banSuccess: "**{user}** has been banned.\nReason: {reason}",
   banFail: "Failed to ban the user.",
   kickSuccess: "**{user}** has been kicked.\nReason: {reason}",
@@ -35,7 +28,6 @@ export default {
   lockSuccess: "🔒 Channel locked.",
   unlockSuccess: "🔓 Channel unlocked.",
   reasonDefault: "No reason provided",
-
   serverInfoTitle: "Server Information",
   userInfoTitle: "User Information",
   owner: "Owner",
@@ -45,7 +37,6 @@ export default {
   createdAt: "Created At",
   joinedAt: "Joined At",
   boostLevel: "Boost Level",
-
   cat_moderation: "Moderation",
   cat_utility: "Utility",
   cat_admin: "Admin",

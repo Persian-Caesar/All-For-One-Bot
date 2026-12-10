@@ -1,7 +1,7 @@
 {
   "name": "discord-manager-bot",
-  "version": "1.1.0",
-  "description": "Professional bilingual Discord server management bot – modular core architecture.",
+  "version": "1.2.0",
+  "description": "Professional bilingual Discord management bot – MongoDB data layer.",
   "main": "dist/index.js",
   "license": "BSD-3-Clause",
   "scripts": {
@@ -9,13 +9,14 @@
     "start": "node dist/index.js",
     "dev": "nodemon",
     "dev:tsx": "tsx watch src/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "migrate:quickdb": "tsx src/scripts/migrateQuickDb.ts"
   },
   "dependencies": {
     "cli-color": "^2.0.4",
     "discord.js": "^14.16.3",
     "dotenv": "^16.4.5",
-    "quick.db": "^9.1.7"
+    "mongoose": "^8.6.0"
   },
   "devDependencies": {
     "@types/cli-color": "^2.0.6",
