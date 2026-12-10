@@ -12,20 +12,20 @@ export default function post(data: any, name: string, color1?: Color, color2?: C
         message +
         data
           .split("\n")
-          .map(d => `${`${d}`[textColor]}`.green)
+          .map(d => `${`${d}`}`)
           .join(`\n${message}`)
       );
 
     else if (typeof data == "object")
       console.log(
-        message + JSON.stringify(`${data}`[textColor], null, 3).green
+        message + JSON.stringify(`${data}`, null, 3)
       );
 
     else if (typeof data == "boolean")
-      console.log(message + `${`${data}`[textColor]}`.cyan);
+      console.log(message + `${`${data}`}`);
 
     else
-      console.log(message + `${data}`[textColor]);
+      console.log(message + `${data}`);
   } catch (e: any) {
     error(e);
   }

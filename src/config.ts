@@ -1,14 +1,14 @@
 import { ActivityType } from "discord.js";
-import { Config } from "./types";
 
-const config: Config = {
+const config = {
   token: process.env.token || "",
   prefix: process.env.prefix || "!",
   serverId: process.env.server_id || "",
   only_one_guild: false,
+
   source: {
     database: {
-      type: (process.env.database_type as any) || "json",
+      type: (process.env.database_type as "json" | "mysql" | "mongodb" | "sql") || "json",
       mongoURL: process.env.database_mongoURL || "",
       mysql: {
         host: process.env.database_msql_host || "",
@@ -18,25 +18,29 @@ const config: Config = {
       }
     }
   },
+
   status: {
     activity: [
-      "Build by Sobhan-SRZA (mr.sinre)",
-      "Working in {servers} Servers",
-      "Work for {members} Members"
+      "All For One Bot",
+      "Working in {servers} servers",
+      "Serving {members} members"
     ],
     type: [ActivityType.Custom],
-    presence: ["dnd"]
+    presence: ["online"] as ("online" | "dnd" | "idle" | "offline")[]
   },
+
   webhook: {
     url: process.env.webhook_url || "",
-    username: process.env.webhook_username || "Pc Bot",
-    avatar: process.env.webhook_avatar || "https://cdn.discordapp.com/avatars/1182394110473150554/f971b4db65d5b6b031106371f70fe2ce.png"
+    username: process.env.webhook_username || "All For One",
+    avatar: process.env.webhook_avatar || ""
   },
+
   owners: [
     "865630940361785345",
     "986314682547716117",
     "866992479328665600"
   ],
+
   chat_bot: {
     name: "Caesar",
     gender: "Male"

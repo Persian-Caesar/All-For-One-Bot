@@ -1,7 +1,7 @@
 {
   "name": "all-for-one-bot",
   "version": "1.0.0",
-  "description": "All For One Discord Bot - TypeScript (music player removed). Economy, games, admin tools, tickets, auto features, NSFW.",
+  "description": "Professional All-For-One Discord Bot (TypeScript) – Music removed. Clean architecture.",
   "main": "dist/index.js",
   "license": "BSD-3-Clause",
   "scripts": {
@@ -13,25 +13,20 @@
   },
   "dependencies": {
     "@napi-rs/canvas": "^0.1.45",
-    "axios": "^1.6.7",
-    "cli-color": "^2.0.3",
-    "discord-api-types": "^0.37.100",
-    "discord-gamecord": "^4.4.4",
-    "discord-tictactoe": "^4.2.0",
-    "discord.js": "^14.15.3",
-    "dotenv": "^16.3.1",
-    "jalali-moment": "^3.3.11",
-    "jimp": "^0.22.10",
+    "axios": "^1.7.0",
+    "cli-color": "^2.0.4",
+    "discord.js": "^14.16.0",
+    "dotenv": "^16.4.5",
+    "jimp": "^0.22.12",
     "quick.db": "^9.1.7",
     "write-file-atomic": "^5.0.1"
   },
   "devDependencies": {
     "@types/cli-color": "^2.0.6",
-    "@types/node": "^20.11.30",
-    "nodemon": "^3.1.0",
-    "ts-node": "^10.9.2",
-    "tsx": "^4.7.1",
-    "typescript": "^5.4.2"
+    "@types/node": "^22.0.0",
+    "nodemon": "^3.1.4",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
   },
   "engines": {
     "node": ">=18.0.0"

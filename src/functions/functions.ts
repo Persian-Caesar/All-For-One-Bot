@@ -100,7 +100,7 @@ export function getUser(interaction: Respondable, user: User | string) {
 }
 
 export function getMember(interaction: Respondable, user: GuildMember | string) {
-  return "id" in (user as GuildMember) ?
+  return user instanceof Object && Object.hasOwn(user, "id") ?
     user as GuildMember
     : interaction.guild?.members.cache.get(user as string)
 }

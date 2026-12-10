@@ -1,52 +1,49 @@
-# All For One Bot (TypeScript)
+# All For One Bot (Professional TypeScript Edition)
 
-Converted from the original JavaScript All-For-One Bot by Sobhan-SRZA / Persian Caesar.
+Clean, modern rewrite of the original All-For-One Discord bot.
 
-**Music player completely removed.** All other features restored/ported.
+- Fully typed TypeScript
+- Class-based architecture (`DiscordClient`, `Database`)
+- Music player **completely removed**
+- English language only
+- Currently ships with **ping** and **help** only (ready for more commands)
 
-## Features kept
-- Economy system (mine, profile, register, upgrade, work, rob, transfer, top...)
-- Admin tools (clear, lock, post, setup for welcome / ticket / stats / auto-reaction / only-media...)
-- Fun commands & mini-games
-- Ticket system
-- Auto-thread, auto-reaction, only-media channels
-- Chat-bot
-- NSFW commands (structure ready)
-- Owner commands
-- Database support (JSON / MySQL / Mongo)
-- Status rotation, cooldowns, anti-crash
+## Quick Start
 
-## Removed
-- Entire music player (discord-player, Youtubei, all music commands & player events)
-- Related heavy dependencies (ffmpeg-static, mediaplex, prism-media, youtube-ext, etc.)
-
-## Folder structure (cleaned & normalized)
-```
-src/
-├── index.ts
-├── config.ts
-├── types/
-├── commands/          # admin | economy | fun | misc | nsfw | owner
-├── events/            # client | guild | interaction | message | ticket | stats
-├── handlers/
-├── utils/
-├── functions/
-└── storage/
-```
-
-## Development
 ```bash
-cp .env.example .env   # put your token
+cp .env.example .env
+# put your bot token in .env
+
 npm install
-npm run dev            # nodemon + tsx (hot reload)
+npm run dev          # nodemon + tsx (recommended for development)
 ```
 
 Production:
+
 ```bash
 npm run build
 npm start
 ```
 
+## Structure
+
+```
+src/
+├── classes/          # DiscordClient, Database
+├── commands/         # misc/ping, misc/help  (add more here)
+├── events/           # client/ready, interaction, message
+├── types/            # interfaces + types
+├── utils/            # database, post, error, ...
+├── config.ts
+└── index.ts
+```
+
+## Adding new commands
+
+Follow the pattern of `src/commands/misc/ping.ts` or `help.ts`.
+
 ## License
-BSD 3-Clause – Original authors: Sobhan-SRZA (mr.sinre) & Persian Caesar.
-Please mention "Persian Caesar" when using this code.
+
+BSD 3-Clause  
+Original authors: Sobhan-SRZA (mr.sinre) & Persian Caesar  
+Please credit "Persian Caesar" when using this code.

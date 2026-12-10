@@ -1,8 +1,9 @@
-import { Message, Collection } from "discord.js";
-import { BotClient, Command } from "../../types";
+import { Collection, Message } from "discord.js";
+import DiscordClient from "../../classes/Client";
+import { CommandType } from "../../types/interfaces";
 import error from "../../utils/error";
 
-export default async function messageCreate(client: BotClient, message: Message) {
+export default async function messageCreate(client: DiscordClient, message: Message) {
   if (message.author.bot || !message.guild) return;
 
   const prefix = client.config.prefix;
@@ -12,15 +13,19 @@ export default async function messageCreate(client: BotClient, message: Message)
   const cmdName = args.shift()?.toLowerCase();
   if (!cmdName) return;
 
-  const command = client.commands.get(cmdName) as Command | undefined;
-  if (!command || !command.only_message) return;
+  const command =
+    (client.commands.get(cmdName) as CommandType | undefined) ||
+    (client.commands.find((c) => c.aliases?.includes(cmdName)) as CommandType | undefined);
 
-  if (!client.cooldowns.has(command.name)) {
-    client.cooldowns.set(command.name, new Collection());
+  if (!command || command.only_message === false) return;
+
+  // Cooldown
+  if (!client.cooldowns.has(command.data.name)) {
+    client.cooldowns.set(command.data.name, new Collection());
   }
   const now = Date.now();
-  const timestamps = client.cooldowns.get(command.name)!;
-  const cooldownAmount = (command.cooldown || 3) * 1000;
+  const timestamps = client.cooldowns.get(command.data.name)!;
+  const cooldownAmount = (command.cooldown ?? 3) * 1000;
 
   if (timestamps.has(message.author.id)) {
     const expiration = timestamps.get(message.author.id)! + cooldownAmount;

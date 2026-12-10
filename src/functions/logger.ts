@@ -2,21 +2,21 @@ import error from "../utils/error";
 
 export default function logger(data: any) {
   try {
-    const logstring = `${`[G]〢┃  ${"Perisan Caesar".green}`.yellow}${" 〢 ".magenta}`;
+    const logstring = `${`[G]〢┃  ${"Perisan Caesar"}`}${" 〢 "}`;
     if (typeof data == "string")
       console.log(
         logstring +
         data
           .split("\n")
-          .map(d => `${d}`.green)
+          .map(d => `${d}`)
           .join(`\n${logstring}`)
       );
 
     else if (typeof data == "object")
-      console.log(logstring + JSON.stringify(data, null, 3).green);
+      console.log(logstring + JSON.stringify(data, null, 3));
 
     else if (typeof data == "boolean")
-      console.log(logstring + String(data).cyan);
+      console.log(logstring + String(data));
 
     else
       console.log(logstring + data);

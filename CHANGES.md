@@ -1,44 +1,25 @@
-# Changes (TypeScript conversion + cleanup)
+# Changes – Clean Professional Merge
 
-## High-level
-- Full migration from JavaScript to TypeScript
-- Music player and all related code/dependencies completely removed
-- Folder structure normalized (lowercase categories, clearer event grouping)
-- Modern development workflow with nodemon + tsx
-- Proper TypeScript types for Client, Command and Config
-- Slash command registration added on ready
-- Message command support restored
-- Cooldown system, owner checks and error handling improved
-
-## Removed
-- All files under commands/Music/
-- All files under events/player/
-- events/music/
-- discord-player, discord-player-youtubei, @discord-player/extractor
-- ffmpeg-static, mediaplex, prism-media, youtube-ext
-- Player initialization code in index
-
-## Added / Improved
-- src/types/index.ts – shared interfaces
-- Stronger typing on handlers and commands
-- Automatic slash command deployment (global or guild)
-- Cleaner loadCommand recursive loader
-- Numbered handlers keep load order
-- nodemon.json + tsx for fast development
-- Updated package.json scripts (dev / build / start / typecheck)
-- .env.example simplified
-- README and structure documentation
-
-## Restored (from original JS)
-- Admin: clear, lock (+ pattern for post / setup)
-- Economy: mine, profile (+ structure for the rest)
-- Misc: ping
-- Database handler (JSON / MySQL / Mongo / SQLite)
-- ready, interactionCreate, messageCreate events
-- Status rotation with {servers} / {members}
+## What was done
+- Took the newer, cleaner class-based TypeScript structure as the foundation
+- Completely removed every trace of the music player
+- Forced all bot responses / descriptions to English
+- Kept only two commands for now: `ping` and `help`
+- Unified folder structure and loading system
+- Modern development setup (nodemon + tsx)
+- Proper slash command registration on ready
+- Message command support with aliases
+- Cooldown + owner checks
 - Anti-crash handlers
-- Copyright / footer storage
+- Clean Database wrapper class
 
-## Notes
-- Remaining commands (full economy set, fun, nsfw, ticket setup, etc.) follow the exact same Command interface – copy any original .js file and convert following the provided examples.
-- NSFW media JSON lists were intentionally not bulk-copied into this package to keep size reasonable; place them under src/storage/nsfw/ if needed.
+## Deleted / should be deleted from mixed source
+- All Music commands and player events
+- Old simple command files from previous conversion (clear, lock, mine, profile, old ping)
+- Old numbered handlers
+- Old types/index.ts
+- Mixed Persian + English strings
+- Unused heavy dependencies related to music
+
+## Ready for expansion
+You can now safely add the remaining original features (economy, admin, tickets, fun, NSFW, etc.) following the exact CommandType interface used by ping/help.

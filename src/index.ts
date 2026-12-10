@@ -1,77 +1,109 @@
 /**
- * BSD 3-Clause License
- * Original by Sobhan-SRZA (mr.sinre) & Persian Caesar
- * Converted to TypeScript + music player completely removed
+ * All For One Bot – Professional TypeScript Edition
+ * Music player completely removed.
+ * Original authors: Sobhan-SRZA (mr.sinre) & Persian Caesar
  */
 import "dotenv/config";
-import {
-  Client,
-  Collection,
-  Partials,
-  GatewayIntentBits
-} from "discord.js";
-import clc from "cli-color";
 import fs from "fs";
 import path from "path";
-import { BotClient } from "./types";
-import config from "./config";
+import clc from "cli-color";
+import DiscordClient from "./classes/Client";
 import post from "./utils/post";
 import error from "./utils/error";
+import { PackageJson } from "./types/interfaces";
 
-const client = new Client({
-  intents: Object.values(GatewayIntentBits).filter((a) => !isNaN(Number(a))) as number[],
-  partials: Object.values(Partials).filter((a) => !isNaN(Number(a))) as number[]
-}) as BotClient;
-
-client.config = config;
-client.token = config.token;
-client.commands = new Collection();
-client.cooldowns = new Collection();
-
-const packageData = require("../package.json");
+const client = new DiscordClient();
+const packageData: PackageJson = require("../package.json");
 
 post(
-  clc.cyanBright(`Welcome to ${clc.blueBright(packageData.name)}! | Version: ${clc.blueBright(packageData.version)}`) +
-    "\n" +
-    `Coded By ${clc.yellow(`Sobhan-SRZA`)} & ${clc.yellow(`Persian Caesar`)} With ${clc.redBright("❤️")}` +
-    "\n" +
-    `Discord: ${clc.blueBright(`Mr.Sinre`)} | ${clc.blueBright(`https://dsc.gg/persian-caesar`)}` +
-    "\n" +
-    clc.greenBright("TypeScript edition • Music player removed"),
-  "W",
-  "magentaBright",
-  "cyanBright"
+  clc.cyanBright(`Welcome to ${clc.blueBright(packageData.name)} v${packageData.version}`) +
+  "\n" +
+  `Coded by ${clc.yellow("Sobhan-SRZA")} & ${clc.yellow("Persian Caesar")} with ${clc.redBright("❤️")}` +
+  "\n" +
+  clc.greenBright("Professional TypeScript edition • Music player removed"),
+  "W"
 );
 
-post(`Logging into the BOT...`, "S", "yellowBright", "greenBright");
+// ====================== Load Commands ======================
+const commandsPath = path.join(__dirname, "commands");
+let commandCount = 0;
 
-// Load handlers (numbered so order is preserved)
-const handlersPath = path.join(__dirname, "handlers");
-let amount = 0;
-if (fs.existsSync(handlersPath)) {
-  const files = fs.readdirSync(handlersPath)
-    .filter((f) => f.endsWith(".ts") || f.endsWith(".js"))
-    .sort();
-  for (const file of files) {
-    require(path.join(handlersPath, file)).default?.(client) || require(path.join(handlersPath, file))(client);
-    amount++;
+function loadCommands(dir: string) {
+  if (!fs.existsSync(dir)) return;
+  const items = fs.readdirSync(dir);
+
+  for (const item of items) {
+    const full = path.join(dir, item);
+    const stat = fs.statSync(full);
+
+    if (stat.isDirectory()) {
+      loadCommands(full);
+    } else if (item.endsWith(".ts") || item.endsWith(".js")) {
+      try {
+        delete require.cache[require.resolve(full)];
+        const mod = require(full);
+        const command = mod.default || mod;
+
+        if (command?.data?.name) {
+          client.commands.set(command.data.name, command);
+          commandCount++;
+        }
+      } catch (e) {
+        console.error(`Failed to load command ${full}:`, e);
+      }
+    }
   }
-  post(`${clc.cyanBright(amount)} Handler Is Loaded!!`, "S", "yellowBright", "greenBright");
 }
 
+loadCommands(commandsPath);
+post(`${clc.cyanBright(commandCount)} commands loaded`, "S");
+
+// ====================== Load Events ======================
+const eventsPath = path.join(__dirname, "events");
+let eventCount = 0;
+
+function loadEvents(dir: string) {
+  if (!fs.existsSync(dir)) return;
+  const items = fs.readdirSync(dir);
+
+  for (const item of items) {
+    const full = path.join(dir, item);
+    const stat = fs.statSync(full);
+
+    if (stat.isDirectory()) {
+      loadEvents(full);
+    } else if (item.endsWith(".ts") || item.endsWith(".js")) {
+      try {
+        delete require.cache[require.resolve(full)];
+        const mod = require(full);
+        const event = mod.default || mod;
+        const eventName = item.split(".")[0];
+
+        if (typeof event === "function") {
+          client.on(eventName, event.bind(null, client));
+          eventCount++;
+        }
+      } catch (e) {
+        console.error(`Failed to load event ${full}:`, e);
+      }
+    }
+  }
+}
+
+loadEvents(eventsPath);
+post(`${clc.cyanBright(eventCount)} events loaded`, "S");
+
+// ====================== Login ======================
 if (client.token) {
   client.login(client.token).catch((e) => {
-    post("The Bot Token You Entered Is Incorrect Or INTENTS Are OFF!!", "E", "red", "redBright");
+    post("Invalid bot token or missing intents!", "E");
     error(e);
   });
 } else {
-  post("Please set your bot token in .env or config.ts!!", "E", "red", "redBright");
+  post("Please set your bot token in the .env file!", "E");
 }
 
-// Anti Crash
+// Anti-crash
 process.on("unhandledRejection", (reason) => error(reason));
-process.on("rejectionHandled", (promise) => error(promise));
 process.on("uncaughtException", (e) => error(e));
 process.on("uncaughtExceptionMonitor", (e) => error(e));
-
-export default client;

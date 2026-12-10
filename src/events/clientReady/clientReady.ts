@@ -1,21 +1,26 @@
-import { ActivityType, REST, Routes } from "discord.js";
-import { BotClient } from "../../types";
-import post from "../../utils/post";
+import {
+  ActivityType,
+  PresenceStatusData,
+  REST,
+  Routes,
+} from "discord.js";
+import DiscordClient from "../../classes/Client";
+import post from "../../functions/post";
 
-export default async function ready(client: BotClient) {
+export default async (client: DiscordClient) => {
   post(`${client.user?.tag} is online!`, "S");
 
   // Register slash commands
   try {
-    const rest = new REST({ version: "10" }).setToken(client.token);
+    const rest = new REST({ version: "10" }).setToken(client.token!);
     const commands = client.commands
       .filter((c) => c.only_slash)
       .map((c) => ({
-        name: c.name,
-        description: c.description,
-        options: c.options || [],
-        type: c.type || 1,
-        dm_permission: c.dm_permissions ?? false
+        name: c.data.name,
+        description: c.data.description,
+        options: c.data.options || [],
+        type: c.data.type || 1,
+        dm_permission: c.data.dm_permission ?? false
       }));
 
     if (client.config.only_one_guild && client.config.serverId) {
@@ -41,8 +46,16 @@ export default async function ready(client: BotClient) {
       .replace("{members}", String(client.guilds.cache.reduce((a, g) => a + (g.memberCount || 0), 0)));
     client.user?.setPresence({
       activities: [{ name: activity, type: types[i % types.length] || ActivityType.Custom }],
-      status: presences[i % presences.length] || "dnd"
+      status: presences[i % presences.length] as PresenceStatusData || "dnd"
     });
     i++;
   }, 15000);
-}
+};
+/**
+ * @copyright
+ * Code by Sobhan-SRZA (mr.sinre) | https://github.com/Sobhan-SRZA
+ * Developed for Persian Caesar | https://github.com/Persian-Caesar | https://dsc.gg/persian-caesar
+ *
+ * If you encounter any issues or need assistance with this code,
+ * please make sure to credit "Persian Caesar" in your documentation or communications.
+ */
