@@ -1,26 +1,22 @@
 import { QuickDB } from "quick.db";
 import config from "../config";
-import error from "./error";
 import post from "./post";
+import error from "./error";
 
 export default async function loadDatabase() {
   try {
     let driver: any;
+    const type = config.source.database.type;
 
-    switch (config.source.database.type) {
+    switch (type) {
       case "sql": {
         const { SqliteDriver } = await import("quick.db");
-        driver = new SqliteDriver("./");
+        driver = new SqliteDriver("./data");
         break;
       }
       case "mysql": {
         const { MySQLDriver } = await import("quick.db");
         driver = new MySQLDriver(config.source.database.mysql);
-        break;
-      }
-      case "json": {
-        const { JSONDriver } = await import("quick.db");
-        driver = new JSONDriver();
         break;
       }
       case "mongodb": {
@@ -29,7 +25,7 @@ export default async function loadDatabase() {
           driver = new MongoDriver(config.source.database.mongoURL);
           await driver.connect();
         } catch {
-          post("MongoDriver not available – falling back to JSON", "W");
+          post("Mongo not available, falling back to JSON", "W");
           const { JSONDriver } = await import("quick.db");
           driver = new JSONDriver();
         }
@@ -43,12 +39,9 @@ export default async function loadDatabase() {
 
     const db = new QuickDB({ driver });
     await db.init();
-    post(
-      `Database connected successfully (Type: ${config.source.database.type.toUpperCase()})`,
-      "S"
-    );
+    post(`Database ready (${type.toUpperCase()})`, "S");
     return db;
-  } catch (e: any) {
+  } catch (e) {
     post("Database connection failed", "E");
     error(e);
     return null;

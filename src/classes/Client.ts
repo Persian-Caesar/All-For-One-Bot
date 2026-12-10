@@ -5,57 +5,42 @@ import {
   GatewayIntentBits,
   Partials
 } from "discord.js";
-import { CommandType } from "../types/interfaces";
+import { CommandType } from "../types";
 import Database from "./Database";
 import config from "../config";
 
 export default class DiscordClient extends Client {
-  commands: Collection<string, CommandType>;
-  cooldowns: Collection<string, Collection<string, number>>;
-  config: typeof config;
-  db: Database | null;
+  commands: Collection<string, CommandType> = new Collection();
+  cooldowns: Collection<string, Collection<string, number>> = new Collection();
+  config = config;
+  db: Database | null = null;
 
   constructor(options?: ClientOptions) {
-    if (!options) {
-      options = {
+    super(
+      options || {
         intents: [
           GatewayIntentBits.Guilds,
           GatewayIntentBits.GuildMembers,
           GatewayIntentBits.GuildMessages,
           GatewayIntentBits.GuildModeration,
-          GatewayIntentBits.GuildWebhooks,
-          GatewayIntentBits.MessageContent
+          GatewayIntentBits.MessageContent,
+          GatewayIntentBits.GuildWebhooks
         ],
-        partials: [
-          Partials.Channel,
-          Partials.GuildMember,
-          Partials.Message,
-          Partials.User
-        ],
-        allowedMentions: {
-          repliedUser: true
-        }
-      };
-    }
+        partials: [Partials.Channel, Partials.GuildMember, Partials.Message, Partials.User],
+        allowedMentions: { repliedUser: true, parse: ["users", "roles"] }
+      }
+    );
 
-    super(options);
-    this.commands = new Collection();
-    this.cooldowns = new Collection();
-    this.config = config;
     this.token = this.config.token;
-    this.db = null;
 
-    // Load database asynchronously
+    // Async database init
     (async () => {
       try {
-        const databaseFile = await import("../utils/database");
-        const loadDB = databaseFile.default || databaseFile;
-        const dbInstance = await loadDB();
-        if (dbInstance) {
-          this.db = new Database(dbInstance);
-        }
+        const loadDB = (await import("../utils/database")).default;
+        const instance = await loadDB();
+        if (instance) this.db = new Database(instance);
       } catch (e) {
-        console.error("Failed to initialize database:", e);
+        console.error("[DB] Init failed:", e);
       }
     })();
   }

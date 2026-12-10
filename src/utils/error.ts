@@ -1,7 +1,6 @@
 import post from "./post";
 
-export default function error(err: any): void {
+export default function error(err: any) {
   if (!err) return;
-  const message = err?.stack || err?.message || String(err);
-  post(message, "E");
+  post(err?.stack || err?.message || String(err), "E");
 }

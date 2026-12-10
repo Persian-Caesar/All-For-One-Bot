@@ -1,42 +1,38 @@
 import {
   ApplicationCommandOptionType,
   ApplicationCommandType,
-  ChannelType,
   ChatInputCommandInteraction,
   Message,
-  PermissionsBitField
+  PermissionsBitField,
+  AutocompleteInteraction
 } from "discord.js";
-import { Categories, CommandOptions } from "./types";
 import DiscordClient from "../classes/Client";
+
+export type Language = "en" | "fa";
+export type Category = "moderation" | "utility" | "admin";
 
 export interface CommandOption {
   name: string;
   description: string;
   type: ApplicationCommandOptionType;
-  channel_types?: ChannelType[];
   required?: boolean;
-  options?: CommandOptions;
+  choices?: { name: string; value: string }[];
+  options?: CommandOption[];
+  channel_types?: number[];
   autocomplete?: boolean;
-  choices?: Array<{ name: string; value: string }>;
-  default_member_permissions?: PermissionsBitField;
-  default_bot_permissions?: PermissionsBitField;
 }
 
 export interface CommandType {
   data: {
-    id?: string;
     name: string;
     description: string;
     type?: ApplicationCommandType;
     default_member_permissions?: PermissionsBitField;
-    default_bot_permissions?: PermissionsBitField;
     dm_permission?: boolean;
-    nsfw?: boolean;
-    options?: CommandOptions;
+    options?: CommandOption[];
   };
-  category: Categories;
+  category: Category;
   aliases?: string[];
-  usage?: string;
   cooldown?: number;
   only_owner?: boolean;
   only_slash?: boolean;
@@ -46,9 +42,12 @@ export interface CommandType {
     interaction: ChatInputCommandInteraction | Message,
     args?: string[]
   ) => Promise<any>;
+  autocomplete?: (client: DiscordClient, interaction: AutocompleteInteraction) => Promise<any>;
 }
 
-export interface PackageJson {
-  name: string;
-  version: string;
+export interface GuildSettings {
+  language: Language;
+  prefix: string;
+  logChannel?: string;
+  muteRole?: string;
 }

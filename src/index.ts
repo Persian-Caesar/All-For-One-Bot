@@ -1,7 +1,7 @@
 /**
- * All For One Bot – Professional TypeScript Edition
- * Music player completely removed.
- * Original authors: Sobhan-SRZA (mr.sinre) & Persian Caesar
+ * Discord Manager Bot
+ * Professional bilingual (Persian / English) server management bot
+ * TypeScript • Music-free • Clean architecture
  */
 import "dotenv/config";
 import fs from "fs";
@@ -10,100 +10,79 @@ import clc from "cli-color";
 import DiscordClient from "./classes/Client";
 import post from "./utils/post";
 import error from "./utils/error";
-import { PackageJson } from "./types/interfaces";
 
 const client = new DiscordClient();
-const packageData: PackageJson = require("../package.json");
+const pkg = require("../package.json");
 
 post(
-  clc.cyanBright(`Welcome to ${clc.blueBright(packageData.name)} v${packageData.version}`) +
-  "\n" +
-  `Coded by ${clc.yellow("Sobhan-SRZA")} & ${clc.yellow("Persian Caesar")} with ${clc.redBright("❤️")}` +
-  "\n" +
-  clc.greenBright("Professional TypeScript edition • Music player removed"),
+  clc.cyanBright(`${pkg.name} v${pkg.version}`) +
+    "\n" +
+    clc.greenBright("Professional bilingual server management bot") +
+    "\n" +
+    `Languages: ${clc.yellow("English")} + ${clc.yellow("Persian")}`,
   "W"
 );
 
-// ====================== Load Commands ======================
-const commandsPath = path.join(__dirname, "commands");
-let commandCount = 0;
-
+// ========== Load Commands ==========
 function loadCommands(dir: string) {
   if (!fs.existsSync(dir)) return;
-  const items = fs.readdirSync(dir);
-
-  for (const item of items) {
+  for (const item of fs.readdirSync(dir)) {
     const full = path.join(dir, item);
-    const stat = fs.statSync(full);
-
-    if (stat.isDirectory()) {
+    if (fs.statSync(full).isDirectory()) {
       loadCommands(full);
     } else if (item.endsWith(".ts") || item.endsWith(".js")) {
       try {
         delete require.cache[require.resolve(full)];
-        const mod = require(full);
-        const command = mod.default || mod;
-
-        if (command?.data?.name) {
-          client.commands.set(command.data.name, command);
-          commandCount++;
+        const cmd = require(full).default || require(full);
+        if (cmd?.data?.name) {
+          client.commands.set(cmd.data.name, cmd);
         }
       } catch (e) {
-        console.error(`Failed to load command ${full}:`, e);
+        console.error(`Failed loading command ${full}`, e);
       }
     }
   }
 }
 
-loadCommands(commandsPath);
-post(`${clc.cyanBright(commandCount)} commands loaded`, "S");
+loadCommands(path.join(__dirname, "commands"));
+post(`${clc.cyanBright(client.commands.size)} commands loaded`, "S");
 
-// ====================== Load Events ======================
-const eventsPath = path.join(__dirname, "events");
-let eventCount = 0;
-
+// ========== Load Events ==========
 function loadEvents(dir: string) {
   if (!fs.existsSync(dir)) return;
-  const items = fs.readdirSync(dir);
-
-  for (const item of items) {
+  for (const item of fs.readdirSync(dir)) {
     const full = path.join(dir, item);
-    const stat = fs.statSync(full);
-
-    if (stat.isDirectory()) {
+    if (fs.statSync(full).isDirectory()) {
       loadEvents(full);
     } else if (item.endsWith(".ts") || item.endsWith(".js")) {
       try {
         delete require.cache[require.resolve(full)];
-        const mod = require(full);
-        const event = mod.default || mod;
-        const eventName = item.split(".")[0];
-
+        const event = require(full).default || require(full);
+        const name = item.split(".")[0];
         if (typeof event === "function") {
-          client.on(eventName, event.bind(null, client));
-          eventCount++;
+          client.on(name, event.bind(null, client));
         }
       } catch (e) {
-        console.error(`Failed to load event ${full}:`, e);
+        console.error(`Failed loading event ${full}`, e);
       }
     }
   }
 }
 
-loadEvents(eventsPath);
-post(`${clc.cyanBright(eventCount)} events loaded`, "S");
+loadEvents(path.join(__dirname, "events"));
+post(`Events loaded`, "S");
 
-// ====================== Login ======================
-if (client.token) {
-  client.login(client.token).catch((e) => {
-    post("Invalid bot token or missing intents!", "E");
-    error(e);
-  });
-} else {
-  post("Please set your bot token in the .env file!", "E");
+// ========== Login ==========
+if (!client.token) {
+  post("Please set your bot token in .env", "E");
+  process.exit(1);
 }
 
+client.login(client.token).catch((e) => {
+  post("Login failed – check token and intents", "E");
+  error(e);
+});
+
 // Anti-crash
-process.on("unhandledRejection", (reason) => error(reason));
+process.on("unhandledRejection", (r) => error(r));
 process.on("uncaughtException", (e) => error(e));
-process.on("uncaughtExceptionMonitor", (e) => error(e));

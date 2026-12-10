@@ -1,52 +1,37 @@
 import { QuickDB } from "quick.db";
 
 export default class Database {
-  db: QuickDB;
+  constructor(public db: QuickDB) {}
 
-  constructor(db: QuickDB) {
-    this.db = db;
+  has(key: string) {
+    return this.db.has(key);
   }
 
-  async has(name: string): Promise<boolean> {
-    return this.db.has(name);
+  get<T = any>(key: string): Promise<T | null> {
+    return this.db.get(key);
   }
 
-  async get<T = any>(name: string): Promise<T | false> {
-    if (await this.db.has(name)) {
-      return this.db.get(name);
-    }
-    return false;
+  set<T>(key: string, value: T) {
+    return this.db.set(key, value);
   }
 
-  async set<T>(name: string, input: T) {
-    return this.db.set(name, input);
+  delete(key: string) {
+    return this.db.delete(key);
   }
 
-  async push<T>(name: string, input: T | T[]) {
-    return this.db.push(name, input);
+  add(key: string, amount: number) {
+    return this.db.add(key, amount);
   }
 
-  async pull<T>(name: string, input: T | T[]) {
-    return this.db.pull(name, input);
+  push<T>(key: string, value: T) {
+    return this.db.push(key, value);
   }
 
-  async add(name: string, input: number) {
-    return this.db.add(name, input);
+  pull<T>(key: string, value: T) {
+    return this.db.pull(key, value);
   }
 
-  async sub(name: string, input: number) {
-    return this.db.sub(name, input);
-  }
-
-  async delete(name: string) {
-    return this.db.delete(name);
-  }
-
-  async deleteAll() {
-    return this.db.deleteAll();
-  }
-
-  async all() {
+  all() {
     return this.db.all();
   }
 }

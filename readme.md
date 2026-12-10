@@ -1,49 +1,56 @@
-# All For One Bot (Professional TypeScript Edition)
+# Discord Manager Bot
 
-Clean, modern rewrite of the original All-For-One Discord bot.
+Professional **bilingual** (English + Persian) Discord server management bot.  
+Built with TypeScript • Clean architecture • Music-free
 
-- Fully typed TypeScript
-- Class-based architecture (`DiscordClient`, `Database`)
-- Music player **completely removed**
-- English language only
-- Currently ships with **ping** and **help** only (ready for more commands)
+## Features
+
+### Utility
+- `/ping` – Bot & API latency
+- `/help` – Command list (auto language)
+- `/serverinfo` – Server statistics
+- `/userinfo` – User information
+
+### Moderation
+- `/ban` – Ban a member
+- `/kick` – Kick a member
+- `/timeout` – Timeout (mute) a member
+- `/clear` – Bulk delete messages
+- `/lock` – Lock / unlock channel
+
+### Admin
+- `/language` – Switch server language (`en` / `fa`)
+
+## Language System
+Every guild can have its own language.  
+Use `/language lang:fa` or `/language lang:en`.  
+All responses, embeds and error messages automatically follow the selected language.
 
 ## Quick Start
 
 ```bash
 cp .env.example .env
-# put your bot token in .env
+# Add your bot token
 
 npm install
-npm run dev          # nodemon + tsx (recommended for development)
-```
-
-Production:
-
-```bash
-npm run build
-npm start
+npm run dev
 ```
 
 ## Structure
-
 ```
 src/
-├── classes/          # DiscordClient, Database
-├── commands/         # misc/ping, misc/help  (add more here)
-├── events/           # client/ready, interaction, message
-├── types/            # interfaces + types
-├── utils/            # database, post, error, ...
-├── config.ts
+├── classes/       # DiscordClient, Database
+├── commands/
+│   ├── moderation/
+│   ├── utility/
+│   └── admin/
+├── events/
+├── locales/       # en.ts + fa.ts
+├── types/
+├── utils/         # i18n, helpers, ...
 └── index.ts
 ```
 
-## Adding new commands
-
-Follow the pattern of `src/commands/misc/ping.ts` or `help.ts`.
-
 ## License
-
 BSD 3-Clause  
-Original authors: Sobhan-SRZA (mr.sinre) & Persian Caesar  
-Please credit "Persian Caesar" when using this code.
+Original concept inspired by Persian Caesar / Sobhan-SRZA projects.

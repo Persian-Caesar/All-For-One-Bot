@@ -21,30 +21,24 @@ const config = {
 
   status: {
     activity: [
-      "All For One Bot",
-      "Working in {servers} servers",
-      "Serving {members} members"
+      "Managing servers",
+      "Watching {servers} servers",
+      "Helping {members} members",
+      "/help | !help"
     ],
-    type: [ActivityType.Custom],
-    presence: ["online"] as ("online" | "dnd" | "idle" | "offline")[]
+    type: [ActivityType.Watching, ActivityType.Watching, ActivityType.Watching, ActivityType.Listening],
+    presence: ["online"] as const
   },
 
   webhook: {
     url: process.env.webhook_url || "",
-    username: process.env.webhook_username || "All For One",
+    username: process.env.webhook_username || "Manager Bot",
     avatar: process.env.webhook_avatar || ""
   },
 
-  owners: [
-    "865630940361785345",
-    "986314682547716117",
-    "866992479328665600"
-  ],
+  owners: [] as string[], // Add your Discord user IDs here
 
-  chat_bot: {
-    name: "Caesar",
-    gender: "Male"
-  }
+  defaultLanguage: "en" as const
 };
 
 export default config;

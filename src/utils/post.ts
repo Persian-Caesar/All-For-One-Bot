@@ -1,25 +1,12 @@
 import clc from "cli-color";
 
-export default function post(
-  message: string,
-  type: "S" | "E" | "W" | "I" | string = "I"
-): void {
-  const time = new Date().toLocaleString("en-US", { hour12: false });
-  let prefix = "";
-
-  switch (type) {
-    case "S":
-      prefix = clc.greenBright("[SUCCESS]");
-      break;
-    case "E":
-      prefix = clc.redBright("[ERROR]");
-      break;
-    case "W":
-      prefix = clc.yellowBright("[WARN]");
-      break;
-    default:
-      prefix = clc.cyanBright("[INFO]");
-  }
+export default function post(message: string, type: "S" | "E" | "W" | "I" = "I") {
+  const time = new Date().toLocaleString("en-GB", { hour12: false });
+  const prefix =
+    type === "S" ? clc.greenBright("[SUCCESS]") :
+    type === "E" ? clc.redBright("[ERROR]") :
+    type === "W" ? clc.yellowBright("[WARN]") :
+    clc.cyanBright("[INFO]");
 
   console.log(`${prefix} ${clc.white(`[${time}]`)} ${message}`);
 }

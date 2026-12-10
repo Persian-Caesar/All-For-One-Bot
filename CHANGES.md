@@ -1,25 +1,19 @@
-# Changes – Clean Professional Merge
+# Full Rewrite – Professional Bilingual Manager Bot
 
-## What was done
-- Took the newer, cleaner class-based TypeScript structure as the foundation
-- Completely removed every trace of the music player
-- Forced all bot responses / descriptions to English
-- Kept only two commands for now: `ping` and `help`
-- Unified folder structure and loading system
-- Modern development setup (nodemon + tsx)
-- Proper slash command registration on ready
-- Message command support with aliases
-- Cooldown + owner checks
-- Anti-crash handlers
-- Clean Database wrapper class
+## What changed
+- Complete rewrite from scratch
+- Professional class-based TypeScript architecture
+- Full bilingual support (English + Persian) with per-guild language setting
+- Clean i18n system (`locales/en.ts` + `locales/fa.ts`)
+- Focused on **server management** features
+- Music player completely removed (never included)
+- Modern development workflow (nodemon + tsx)
 
-## Deleted / should be deleted from mixed source
-- All Music commands and player events
-- Old simple command files from previous conversion (clear, lock, mine, profile, old ping)
-- Old numbered handlers
-- Old types/index.ts
-- Mixed Persian + English strings
-- Unused heavy dependencies related to music
+## Commands included
+- Utility: ping, help, serverinfo, userinfo
+- Moderation: ban, kick, timeout, clear, lock
+- Admin: language
 
 ## Ready for expansion
-You can now safely add the remaining original features (economy, admin, tickets, fun, NSFW, etc.) following the exact CommandType interface used by ping/help.
+You can easily add more commands following the existing pattern.
+Just use `t(lang, "key")` for any user-facing string.
