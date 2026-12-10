@@ -1,4 +1,4 @@
-import { Collection, Interaction, MessageFlags } from "discord.js";
+import { Collection, Interaction, InteractionReplyOptions, MessageFlags } from "discord.js";
 import DiscordClient from "../../classes/Client";
 import { CommandType } from "../../types";
 import { t, getGuildLanguage } from "../../utils/i18n";
@@ -26,7 +26,7 @@ export default async function interactionCreate(client: DiscordClient, interacti
       return interaction.reply({
         content: t(lang, "cooldown", { time: left }),
         flags: MessageFlags.Ephemeral
-      }).catch(() => {});
+      }).catch(() => { });
     }
   }
   timestamps.set(interaction.user.id, Date.now());
@@ -37,18 +37,20 @@ export default async function interactionCreate(client: DiscordClient, interacti
     return interaction.reply({
       content: t(lang, "ownerOnly"),
       flags: MessageFlags.Ephemeral
-    }).catch(() => {});
+    }).catch(() => { });
   }
 
   try {
     await command.run(client, interaction);
   } catch (e) {
     error(e);
-    const msg = { content: t(lang, "somethingWrong"), flags: MessageFlags.Ephemeral };
+    const msg = { content: t(lang, "somethingWrong"), flags: MessageFlags.Ephemeral } as InteractionReplyOptions;
     if (interaction.replied || interaction.deferred) {
-      await interaction.followUp(msg).catch(() => {});
-    } else {
-      await interaction.reply(msg).catch(() => {});
+      await interaction.followUp(msg).catch(() => { });
+    }
+
+    else {
+      await interaction.reply(msg).catch(() => { });
     }
   }
 }
