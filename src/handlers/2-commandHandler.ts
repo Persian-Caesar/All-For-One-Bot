@@ -7,13 +7,9 @@ import post from "../utils/post";
 
 export default async function commandHandler(client: BotClient): Promise<void> {
   const commandsPath = path.join(__dirname, "../commands");
-
   (["only_message", "only_slash"] as const).forEach((type) => {
     loadCommand(commandsPath, type, client.commands);
     const count = client.commands.filter((a) => !!(a as any)[type]).size;
-    post(
-      `${clc.cyanBright(count)} ${firstUpperCase(type.replace("only_", ""))} Commands Is Loaded!!`,
-      "S"
-    );
+    post(`${clc.cyanBright(count)} ${firstUpperCase(type.replace("only_", ""))} Commands loaded`, "S");
   });
 }

@@ -6,20 +6,15 @@ import {
   PermissionResolvable,
   ApplicationCommandType,
   ApplicationCommandOptionData,
-  AutocompleteInteraction,
-  ButtonInteraction,
-  StringSelectMenuInteraction,
-  ModalSubmitInteraction
+  AutocompleteInteraction
 } from "discord.js";
-import { Player } from "discord-player";
 
 export interface BotClient extends Client {
   config: Config;
   token: string;
   commands: Collection<string, Command>;
   cooldowns: Collection<string, Collection<string, number>>;
-  db: any; // quick.db or other
-  player?: Player;
+  db: any;
 }
 
 export interface Config {
@@ -52,7 +47,7 @@ export interface Config {
   owners: string[];
   chat_bot: {
     name: string;
-    gender: "Male" | "Female" | string;
+    gender: string;
   };
 }
 
@@ -78,7 +73,7 @@ export interface Command {
   autocomplete?: (client: BotClient, interaction: AutocompleteInteraction) => Promise<any>;
 }
 
-export interface Event {
+export interface EventHandler {
   name: string;
   once?: boolean;
   run: (client: BotClient, ...args: any[]) => Promise<any> | any;

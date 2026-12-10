@@ -1,8 +1,4 @@
-import {
-  EmbedBuilder,
-  ApplicationCommandType,
-  ChatInputCommandInteraction
-} from "discord.js";
+import { EmbedBuilder, ApplicationCommandType, ChatInputCommandInteraction } from "discord.js";
 import { BotClient, Command } from "../../types";
 
 const command: Command = {

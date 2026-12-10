@@ -1,7 +1,7 @@
 {
   "name": "all-for-one-bot",
   "version": "1.0.0",
-  "description": "All For One Discord Bot converted to TypeScript. Features: economy, music, games, admin tools, auto-reaction, tickets, chat-bot, NSFW, etc.",
+  "description": "All For One Discord Bot - TypeScript (music player removed). Economy, games, admin tools, tickets, auto features, NSFW.",
   "main": "dist/index.js",
   "license": "BSD-3-Clause",
   "scripts": {
@@ -12,25 +12,18 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@discord-player/extractor": "^7.2.0",
     "@napi-rs/canvas": "^0.1.45",
     "axios": "^1.6.7",
     "cli-color": "^2.0.3",
     "discord-api-types": "^0.37.100",
     "discord-gamecord": "^4.4.4",
-    "discord-player": "^7.2.0",
-    "discord-player-youtubei": "^1.5.0",
     "discord-tictactoe": "^4.2.0",
     "discord.js": "^14.15.3",
     "dotenv": "^16.3.1",
-    "ffmpeg-static": "^5.3.0",
     "jalali-moment": "^3.3.11",
     "jimp": "^0.22.10",
-    "mediaplex": "^1.0.0",
-    "prism-media": "^1.3.5",
     "quick.db": "^9.1.7",
-    "write-file-atomic": "^5.0.1",
-    "youtube-ext": "^1.1.25"
+    "write-file-atomic": "^5.0.1"
   },
   "devDependencies": {
     "@types/cli-color": "^2.0.6",

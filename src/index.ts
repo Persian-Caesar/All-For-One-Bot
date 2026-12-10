@@ -1,8 +1,7 @@
 /**
- * @license
  * BSD 3-Clause License
- * Copyright (c) 2024, the respective contributors, as shown by Persian Caesar and Sobhan.SRZA (mr.sinre)
- * Converted to TypeScript
+ * Original by Sobhan-SRZA (mr.sinre) & Persian Caesar
+ * Converted to TypeScript + music player completely removed
  */
 import "dotenv/config";
 import {
@@ -14,9 +13,6 @@ import {
 import clc from "cli-color";
 import fs from "fs";
 import path from "path";
-import { Player } from "discord-player";
-import { YoutubeiExtractor, generateOauthTokens } from "discord-player-youtubei";
-import { DefaultExtractors } from "@discord-player/extractor";
 import { BotClient } from "./types";
 import config from "./config";
 import post from "./utils/post";
@@ -27,28 +23,10 @@ const client = new Client({
   partials: Object.values(Partials).filter((a) => !isNaN(Number(a))) as number[]
 }) as BotClient;
 
-const player = new Player(client);
-
-(async () => {
-  try {
-    await player.extractors.loadMulti(DefaultExtractors);
-    await player.extractors.register(YoutubeiExtractor, {
-      authentication: await generateOauthTokens()
-    });
-  } catch (e) {
-    console.error("Player extractors load error:", e);
-  }
-})();
-
 client.config = config;
 client.token = config.token;
 client.commands = new Collection();
 client.cooldowns = new Collection();
-client.player = player;
-
-// Load Handlers
-const handlersPath = path.join(__dirname, "handlers");
-let amount = 0;
 
 const packageData = require("../package.json");
 
@@ -57,9 +35,9 @@ post(
     "\n" +
     `Coded By ${clc.yellow(`Sobhan-SRZA`)} & ${clc.yellow(`Persian Caesar`)} With ${clc.redBright("❤️")}` +
     "\n" +
-    `Discord: ${clc.blueBright(`Mr.Sinre`)} | ${clc.blueBright(`mr.sinre`)} | ${clc.blueBright(`https://dsc.gg/persian-caesar`)}` +
+    `Discord: ${clc.blueBright(`Mr.Sinre`)} | ${clc.blueBright(`https://dsc.gg/persian-caesar`)}` +
     "\n" +
-    clc.greenBright("Running in TypeScript mode"),
+    clc.greenBright("TypeScript edition • Music player removed"),
   "W",
   "magentaBright",
   "cyanBright"
@@ -67,35 +45,27 @@ post(
 
 post(`Logging into the BOT...`, "S", "yellowBright", "greenBright");
 
+// Load handlers (numbered so order is preserved)
+const handlersPath = path.join(__dirname, "handlers");
+let amount = 0;
 if (fs.existsSync(handlersPath)) {
-  const handle = fs.readdirSync(handlersPath).filter((file) => file.endsWith(".ts") || file.endsWith(".js"));
-  for (const file of handle) {
-    require(path.join(handlersPath, file))(client);
-    amount += 1;
+  const files = fs.readdirSync(handlersPath)
+    .filter((f) => f.endsWith(".ts") || f.endsWith(".js"))
+    .sort();
+  for (const file of files) {
+    require(path.join(handlersPath, file)).default?.(client) || require(path.join(handlersPath, file))(client);
+    amount++;
   }
   post(`${clc.cyanBright(amount)} Handler Is Loaded!!`, "S", "yellowBright", "greenBright");
-} else {
-  post("Handlers folder not found!", "E", "red", "redBright");
 }
 
-// Login
 if (client.token) {
   client.login(client.token).catch((e) => {
-    post(
-      "The Bot Token You Entered Into Your Project Is Incorrect Or Your Bot's INTENTS Are OFF!!",
-      "E",
-      "red",
-      "redBright"
-    );
+    post("The Bot Token You Entered Is Incorrect Or INTENTS Are OFF!!", "E", "red", "redBright");
     error(e);
   });
 } else {
-  post(
-    "Please Write Your Bot Token Opposite The Token In The .env File Or config.ts In Your Project!!",
-    "E",
-    "red",
-    "redBright"
-  );
+  post("Please set your bot token in .env or config.ts!!", "E", "red", "redBright");
 }
 
 // Anti Crash
