@@ -46,10 +46,10 @@ src/
 
 ### Command dual-path
 
-| Path | Entry | Name resolution | Permission | Cooldown |
-|------|--------|------------------|------------|----------|
-| Slash | `interactionCreate` | `interaction.commandName` | runtime + default_member_permissions | yes |
-| Message | `messageCreate` | prefix + name/aliases | runtime member perms | yes |
+| Path    | Entry               | Name resolution           | Permission                           | Cooldown |
+| ------- | ------------------- | ------------------------- | ------------------------------------ | -------- |
+| Slash   | `interactionCreate` | `interaction.commandName` | runtime + default_member_permissions | yes      |
+| Message | `messageCreate`     | prefix + name/aliases     | runtime member perms                 | yes      |
 
 ### i18n
 
@@ -63,40 +63,40 @@ src/
 
 ### Critical
 
-| ID | Issue | Impact | Status |
-|----|--------|--------|--------|
-| C1 | Database initialized with fire-and-forget async IIFE inside Client constructor; index could login before DB ready | Language/settings race; intermittent null client.db | **Fixed** — initDatabase() awaited in startup |
-| C2 | No single controlled startup pipeline | Unpredictable boot order | **Fixed** — main() async sequence |
-| C3 | Event file ready.ts vs discord.js v14 clientReady | Ready handler might never fire | **Fixed** — clientReady.ts + loader alias |
+| ID  | Issue                                                                                                             | Impact                                              | Status                                        |
+| --- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------------------- |
+| C1  | Database initialized with fire-and-forget async IIFE inside Client constructor; index could login before DB ready | Language/settings race; intermittent null client.db | **Fixed** — initDatabase() awaited in startup |
+| C2  | No single controlled startup pipeline                                                                             | Unpredictable boot order                            | **Fixed** — main() async sequence             |
+| C3  | Event file ready.ts vs discord.js v14 clientReady                                                                 | Ready handler might never fire                      | **Fixed** — clientReady.ts + loader alias     |
 
 ### High
 
-| ID | Issue | Impact | Status |
-|----|--------|--------|--------|
-| H1 | No runtime member permission check on message commands | Message commands could bypass intended perms | **Fixed** |
-| H2 | Command/event load failures only console.error | Silent partial boots | **Fixed** — structured loaders |
-| H3 | reply() ephemeral handling inconsistent | Ephemeral unreliable | **Fixed** — MessageFlags |
-| H4 | Slash registration errors under-logged | Harder debugging | **Fixed** |
+| ID  | Issue                                                  | Impact                                       | Status                         |
+| --- | ------------------------------------------------------ | -------------------------------------------- | ------------------------------ |
+| H1  | No runtime member permission check on message commands | Message commands could bypass intended perms | **Fixed**                      |
+| H2  | Command/event load failures only console.error         | Silent partial boots                         | **Fixed** — structured loaders |
+| H3  | reply() ephemeral handling inconsistent                | Ephemeral unreliable                         | **Fixed** — MessageFlags       |
+| H4  | Slash registration errors under-logged                 | Harder debugging                             | **Fixed**                      |
 
 ### Medium
 
-| ID | Issue | Status |
-|----|--------|--------|
-| M1 | config not fully typed | **Fixed** — AppConfig |
-| M2 | Duplicate command names overwrote silently | **Fixed** — warn |
-| M3 | No explicit handling when DB is null in language | **Fixed** |
-| M4 | min_value/max_value missing on option type | **Fixed** |
-| M5 | Owners array empty by default | Documented (by design) |
+| ID  | Issue                                            | Status                 |
+| --- | ------------------------------------------------ | ---------------------- |
+| M1  | config not fully typed                           | **Fixed** — AppConfig  |
+| M2  | Duplicate command names overwrote silently       | **Fixed** — warn       |
+| M3  | No explicit handling when DB is null in language | **Fixed**              |
+| M4  | min_value/max_value missing on option type       | **Fixed**              |
+| M5  | Owners array empty by default                    | Documented (by design) |
 
 ### Low / Future
 
-| ID | Issue | Notes |
-|----|--------|--------|
-| L1 | No bot-permission preflight before moderation | Catch blocks handle; add later |
-| L2 | No rate-limit queue for bulk moderation | OK for current scale |
-| L3 | No graceful shutdown (SIGINT) | Optional |
-| L4 | Mongo depends on optional quickmongo | Falls back to JSON |
-| L5 | Global slash deploy slow to propagate | Use only_one_guild in dev |
+| ID  | Issue                                         | Notes                          |
+| --- | --------------------------------------------- | ------------------------------ |
+| L1  | No bot-permission preflight before moderation | Catch blocks handle; add later |
+| L2  | No rate-limit queue for bulk moderation       | OK for current scale           |
+| L3  | No graceful shutdown (SIGINT)                 | Optional                       |
+| L4  | Mongo depends on optional quickmongo          | Falls back to JSON             |
+| L5  | Global slash deploy slow to propagate         | Use only_one_guild in dev      |
 
 ---
 
@@ -130,13 +130,13 @@ main()
 
 ### Naming
 
-| Kind | Rule | Example |
-|------|------|---------|
-| Command file | matches data.name | timeout.ts |
-| Event file | discord event name | clientReady.ts |
-| Class | PascalCase | DiscordClient |
-| Utility | camelCase | i18n.ts |
-| Locale keys | camelCase | banSuccess |
+| Kind         | Rule               | Example        |
+| ------------ | ------------------ | -------------- |
+| Command file | matches data.name  | timeout.ts     |
+| Event file   | discord event name | clientReady.ts |
+| Class        | PascalCase         | DiscordClient  |
+| Utility      | camelCase          | i18n.ts        |
+| Locale keys  | camelCase          | banSuccess     |
 
 ### New command checklist
 
@@ -208,14 +208,14 @@ main()
 
 ## 6. Completion Criteria
 
-| Criterion | Met? |
-|-----------|------|
-| Predictable startup order | Yes |
-| No DB race with login | Yes |
-| Critical issues fixed + documented | Yes |
-| Development standards written | Yes |
-| Existing features retained | Yes |
-| Music excluded | Yes |
+| Criterion                          | Met? |
+| ---------------------------------- | ---- |
+| Predictable startup order          | Yes  |
+| No DB race with login              | Yes  |
+| Critical issues fixed + documented | Yes  |
+| Development standards written      | Yes  |
+| Existing features retained         | Yes  |
+| Music excluded                     | Yes  |
 
 ---
 
