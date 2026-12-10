@@ -1,24 +1,24 @@
 {
-    "compilerOptions": {
-        "strict": true,
-        "outDir": "dist",
-        "module": "CommonJS",
-        "target": "es2022",
-        "resolveJsonModule": true,
-        "useUnknownInCatchVariables": true,
-        "allowUnreachableCode": false,
-        // "noEmitOnError": true,
-        "noEmit": false,
-        "esModuleInterop": true,
-        "skipLibCheck": true,
-        "importHelpers": true,
-        "typeRoots": [
-            "node_modules/@types"
-        ],
-        "types": [
-            "node"
-        ],
-        "sourceMap": true,
-        "strictPropertyInitialization": false
-    }
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "lib": ["ES2022"],
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": false,
+    "sourceMap": true,
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
+    "noImplicitAny": false,
+    "strictNullChecks": true,
+    "baseUrl": ".",
+    "paths": { "@/*": ["src/*"] }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
 }

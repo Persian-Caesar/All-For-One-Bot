@@ -1,38 +1,31 @@
 {
-  "name": "all-for-one-bot",
-  "version": "0.0.4",
-  "author": "Sobhan-SRZA (mr.sinre) & Persian Caesar",
-  "description": "This source is full discord bot and can do anything you want.",
+  "name": "discord-manager-bot",
+  "version": "2.0.0",
+  "description": "Professional bilingual (Persian/English) Discord server management bot. Moderation, utility, logging and more.",
   "main": "dist/index.js",
   "license": "BSD-3-Clause",
   "scripts": {
     "build": "tsc",
-    "start:build": "npm run build && node .",
-    "start": "node .",
-    "dev": "npx nodemon -x ts-node -e ts index.ts"
-  },
-  "bugs": {
-    "url": "https://github.com/Sobhan-SRZA/All-For-One-Bot/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Sobhan-SRZA/All-For-One-Bot.git"
-  },
-  "homepage": "https://github.com/Sobhan-SRZA/All-For-One-Bot#readme",
-  "devDependencies": {
-    "@types/node": "^22.5.0",
-    "ts-node": "^10.9.2",
-    "tsup": "^8.2.4",
-    "typescript": "^5.5.4"
+    "start": "node dist/index.js",
+    "dev": "nodemon",
+    "dev:tsx": "tsx watch src/index.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@napi-rs/canvas": "^0.1.65",
-    "colors": "^1.4.0",
-    "discord.js": "^14.17.3",
-    "dotenv": "^16.4.7",
-    "jimp": "^1.6.0",
-    "quick.db": "^9.1.7",
-    "write-file-atomic": "^6.0.0"
+    "cli-color": "^2.0.4",
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5",
+    "quick.db": "^9.1.7"
+  },
+  "devDependencies": {
+    "@types/cli-color": "^2.0.6",
+    "@types/node": "^22.5.0",
+    "nodemon": "^3.1.4",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
 

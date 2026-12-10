@@ -1,67 +1,37 @@
 import { QuickDB } from "quick.db";
 
 export default class Database {
+  constructor(public db: QuickDB) {}
 
-  db: QuickDB;
-  constructor(db: QuickDB) {
-    this.db = db;
-    return this;
+  has(key: string) {
+    return this.db.has(key);
   }
 
-  async has(name: string) {
-    if (await this.db.has(name))
-      return true;
-
-    else
-      return false;
+  get<T = any>(key: string): Promise<T | null> {
+    return this.db.get(key);
   }
 
-  async get(name: string) {
-    if (await this.db.has(name))
-      return await this.db.get(name);
-
-    else
-      return false;
+  set<T>(key: string, value: T) {
+    return this.db.set(key, value);
   }
 
-  async set<T>(name: string, input: T) {
-    return await this.db.set(name, input);
+  delete(key: string) {
+    return this.db.delete(key);
   }
 
-  async push<T>(name: string, input: T | T[]) {
-    return await this.db.push(name, input);
+  add(key: string, amount: number) {
+    return this.db.add(key, amount);
   }
 
-
-  async pull<T>(name: string, input: T | T[]) {
-    return await this.db.pull(name, input);
+  push<T>(key: string, value: T) {
+    return this.db.push(key, value);
   }
 
-  async add(name: string, input: number) {
-    return await this.db.add(name, input);
+  pull<T>(key: string, value: T) {
+    return this.db.pull(key, value);
   }
 
-  async sub(name: string, input: number) {
-    return await this.db.sub(name, input);
-  }
-
-  async delete(name: string) {
-    return await this.db.delete(name);
-  }
-
-  async deleteAll() {
-    return await this.db.deleteAll();
-  }
-
-  async all() {
-    return await this.db.all();
+  all() {
+    return this.db.all();
   }
 }
-/**
- * @copyright
- * Code by Sobhan-SRZA (mr.sinre) | https://github.com/Sobhan-SRZA
- * Developed for Persian Caesar | https://github.com/Persian-Caesar | https://dsc.gg/persian-caesar
- *
- * If you encounter any issues or need assistance with this code,
- * please make sure to credit "Persian Caesar" in your documentation or communications.
- */
