@@ -7,6 +7,8 @@ export interface AppConfig {
   only_one_guild: boolean;
   defaultLanguage: "en" | "fa";
   owners: string[];
+  /** Event names listed here are never registered */
+  disabledEvents: string[];
   source: {
     database: {
       type: "json" | "mysql" | "mongodb" | "sql";
@@ -37,10 +39,8 @@ const config: AppConfig = {
   serverId: process.env.server_id || "",
   only_one_guild: false,
   defaultLanguage: "en",
-
-  owners: [
-    // Add owner Discord user IDs here
-  ],
+  owners: [],
+  disabledEvents: [],
 
   source: {
     database: {

@@ -3,10 +3,6 @@ import config from "../config";
 import post from "./post";
 import error from "./error";
 
-/**
- * Initialize and return a QuickDB instance based on config.
- * Failures are logged; returns null so startup can decide whether to continue.
- */
 export default async function loadDatabase(): Promise<QuickDB | null> {
   try {
     let driver: any;
@@ -25,7 +21,6 @@ export default async function loadDatabase(): Promise<QuickDB | null> {
       }
       case "mongodb": {
         try {
-          // optional dependency
           const { MongoDriver } = await import("quickmongo");
           driver = new MongoDriver(config.source.database.mongoURL);
           await driver.connect();
@@ -36,11 +31,9 @@ export default async function loadDatabase(): Promise<QuickDB | null> {
         }
         break;
       }
-      case "json":
       default: {
         const { JSONDriver } = await import("quick.db");
         driver = new JSONDriver();
-        break;
       }
     }
 

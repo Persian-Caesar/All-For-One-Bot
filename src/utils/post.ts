@@ -9,6 +9,5 @@ export default function post(message: string, type: LogType = "I"): void {
     type === "E" ? clc.redBright("[ERROR]") :
     type === "W" ? clc.yellowBright("[WARN]") :
     clc.cyanBright("[INFO]");
-
   console.log(`${prefix} ${clc.white(`[${time}]`)} ${message}`);
 }

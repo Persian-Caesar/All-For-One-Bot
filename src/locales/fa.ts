@@ -30,8 +30,6 @@ export default {
   kickFail: "کیک کردن کاربر ناموفق بود.",
   timeoutSuccess: "**{user}** به مدت **{duration}** تایم‌اوت شد.\nدلیل: {reason}",
   timeoutFail: "تایم‌اوت کردن کاربر ناموفق بود.",
-  untimeoutSuccess: "تایم‌اوت **{user}** برداشته شد.",
-  warnSuccess: "**{user}** اخطار گرفت.\nدلیل: {reason}\nتعداد کل اخطارها: **{count}**",
   clearSuccess: "**{count}** پیام با موفقیت پاک شد.",
   clearFail: "پاک کردن پیام‌ها ناموفق بود.",
   lockSuccess: "🔒 چنل قفل شد.",
@@ -47,13 +45,9 @@ export default {
   createdAt: "تاریخ ساخت",
   joinedAt: "تاریخ عضویت",
   boostLevel: "سطح بوست",
-  verification: "سطح تأیید",
-
-  configTitle: "تنظیمات سرور",
-  prefixSet: "پیشوند به `{prefix}` تغییر کرد",
-  logChannelSet: "چنل لاگ به {channel} تنظیم شد",
 
   cat_moderation: "مدیریت",
   cat_utility: "ابزارها",
-  cat_admin: "ادمین"
+  cat_admin: "ادمین",
+  cat_context: "منوی زمینه"
 } as const;

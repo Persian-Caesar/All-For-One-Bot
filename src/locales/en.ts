@@ -30,8 +30,6 @@ export default {
   kickFail: "Failed to kick the user.",
   timeoutSuccess: "**{user}** has been timed out for **{duration}**.\nReason: {reason}",
   timeoutFail: "Failed to timeout the user.",
-  untimeoutSuccess: "Timeout removed from **{user}**.",
-  warnSuccess: "**{user}** has been warned.\nReason: {reason}\nTotal warns: **{count}**",
   clearSuccess: "Successfully deleted **{count}** messages.",
   clearFail: "Failed to delete messages.",
   lockSuccess: "🔒 Channel locked.",
@@ -47,13 +45,9 @@ export default {
   createdAt: "Created At",
   joinedAt: "Joined At",
   boostLevel: "Boost Level",
-  verification: "Verification Level",
-
-  configTitle: "Server Configuration",
-  prefixSet: "Prefix updated to `{prefix}`",
-  logChannelSet: "Log channel set to {channel}",
 
   cat_moderation: "Moderation",
   cat_utility: "Utility",
-  cat_admin: "Admin"
+  cat_admin: "Admin",
+  cat_context: "Context"
 } as const;

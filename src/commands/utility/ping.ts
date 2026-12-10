@@ -1,7 +1,8 @@
 import { ApplicationCommandType, EmbedBuilder } from "discord.js";
 import { CommandType } from "../../types";
 import { getGuildLanguage, t } from "../../utils/i18n";
-import { isSlash, reply } from "../../utils/helpers";
+import { isSlash } from "../../utils/helpers";
+import { Responder } from "../../infrastructure/respond/Responder";
 
 const command: CommandType = {
   data: {
@@ -13,19 +14,15 @@ const command: CommandType = {
   category: "utility",
   aliases: ["latency", "pong"],
   cooldown: 5,
-  only_slash: true,
-  only_message: true,
+  guildOnly: false,
 
-  async run(client, interaction) {
-    const lang = await getGuildLanguage(client, interaction.guildId);
-    const sent = await reply(interaction, { content: "..." });
+  async run(client, ctx) {
+    const lang = await getGuildLanguage(client, ctx.guildId ?? ctx.guild?.id);
+    const responder = Responder.from(ctx);
+    const sent = await responder.send({ content: "..." });
 
-    const created =
-      "createdTimestamp" in interaction
-        ? interaction.createdTimestamp
-        : (interaction as any).createdTimestamp;
-
-    const latency = sent.createdTimestamp - created;
+    const start = isSlash(ctx) ? ctx.createdTimestamp : ctx.createdTimestamp;
+    const latency = (sent as any).createdTimestamp - start;
     const api = Math.round(client.ws.ping);
 
     const embed = new EmbedBuilder()
@@ -37,11 +34,7 @@ const command: CommandType = {
       )
       .setTimestamp();
 
-    if (isSlash(interaction)) {
-      await interaction.editReply({ content: null, embeds: [embed] });
-    } else {
-      await (sent as any).edit({ content: null, embeds: [embed] });
-    }
+    await responder.send({ embeds: [embed], edit: true, content: null as any });
   }
 };
 

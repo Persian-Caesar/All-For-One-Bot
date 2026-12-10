@@ -2,54 +2,30 @@ import {
   ChatInputCommandInteraction,
   Message,
   GuildMember,
-  User,
-  InteractionReplyOptions,
-  MessageReplyOptions,
-  MessageFlags
+  User
 } from "discord.js";
+import { CommandContext } from "../types";
+import { Responder, RespondOptions } from "../infrastructure/respond/Responder";
 
-export function isSlash(
-  interaction: ChatInputCommandInteraction | Message
-): interaction is ChatInputCommandInteraction {
-  return "commandName" in interaction;
+export function isSlash(ctx: CommandContext): ctx is ChatInputCommandInteraction {
+  return "commandName" in ctx;
 }
 
-export function getAuthor(
-  interaction: ChatInputCommandInteraction | Message
-): User {
-  return isSlash(interaction) ? interaction.user : interaction.author;
+export function isMessage(ctx: CommandContext): ctx is Message {
+  return "content" in ctx && !("commandName" in ctx);
 }
 
-export function getMember(
-  interaction: ChatInputCommandInteraction | Message
-): GuildMember | null {
-  return (interaction.member as GuildMember) ?? null;
+export function getAuthor(ctx: CommandContext): User {
+  return isMessage(ctx) ? ctx.author : ctx.user;
 }
 
-/**
- * Unified reply helper for slash + message commands.
- * Supports ephemeral for slash via flags.
- */
-export async function reply(
-  interaction: ChatInputCommandInteraction | Message,
-  options: (InteractionReplyOptions | MessageReplyOptions) & { ephemeral?: boolean }
-) {
-  if (isSlash(interaction)) {
-    const payload = { ...options } as InteractionReplyOptions;
-    if (options.ephemeral) {
-      payload.flags = MessageFlags.Ephemeral;
-      delete (payload as any).ephemeral;
-    }
-    if (interaction.deferred || interaction.replied) {
-      return interaction.editReply(payload);
-    }
-    return interaction.reply(payload);
-  }
+export function getMember(ctx: CommandContext): GuildMember | null {
+  return (ctx.member as GuildMember) ?? null;
+}
 
-  const msgOptions = { ...options } as MessageReplyOptions;
-  delete (msgOptions as any).ephemeral;
-  delete (msgOptions as any).flags;
-  return interaction.reply(msgOptions);
+/** @deprecated Prefer Responder.from(ctx).send() */
+export async function reply(ctx: CommandContext, options: RespondOptions & { ephemeral?: boolean }) {
+  return Responder.from(ctx).send(options);
 }
 
 export function parseDuration(input: string): number | null {
@@ -58,10 +34,7 @@ export function parseDuration(input: string): number | null {
   const value = parseInt(match[1], 10);
   const unit = match[2].toLowerCase();
   const multipliers: Record<string, number> = {
-    s: 1000,
-    m: 60_000,
-    h: 3_600_000,
-    d: 86_400_000
+    s: 1000, m: 60_000, h: 3_600_000, d: 86_400_000
   };
   return value * (multipliers[unit] ?? 0);
 }
