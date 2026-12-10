@@ -1,7 +1,7 @@
 {
   "name": "discord-manager-bot",
-  "version": "1.0.0",
-  "description": "Professional bilingual (Persian/English) Discord server management bot. Moderation, utility, logging and more.",
+  "version": "1.0.1",
+  "description": "Professional bilingual (Persian/English) Discord server management bot.",
   "main": "dist/index.js",
   "license": "BSD-3-Clause",
   "scripts": {
@@ -22,10 +22,10 @@
     "@types/node": "^22.5.0",
     "nodemon": "^3.1.4",
     "tsx": "^4.19.0",
-    "typescript": "^5.5.4"
+    "typescript": "^5.5.4",
+    "write-file-atomic": "^8.0.0"
   },
   "engines": {
     "node": ">=18.0.0"
   }
 }
-

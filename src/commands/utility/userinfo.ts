@@ -1,4 +1,8 @@
-import { ApplicationCommandType, ApplicationCommandOptionType, EmbedBuilder } from "discord.js";
+import {
+  ApplicationCommandType,
+  ApplicationCommandOptionType,
+  EmbedBuilder
+} from "discord.js";
 import { CommandType } from "../../types";
 import { getGuildLanguage, t } from "../../utils/i18n";
 import { isSlash, reply } from "../../utils/helpers";
@@ -9,7 +13,12 @@ const command: CommandType = {
     description: "Show user information / اطلاعات کاربر",
     type: ApplicationCommandType.ChatInput,
     options: [
-      { name: "user", description: "Target user", type: ApplicationCommandOptionType.User, required: false }
+      {
+        name: "user",
+        description: "Target user",
+        type: ApplicationCommandOptionType.User,
+        required: false
+      }
     ]
   },
   category: "utility",
@@ -35,14 +44,33 @@ const command: CommandType = {
       .addFields(
         { name: "Tag", value: user.tag, inline: true },
         { name: "ID", value: user.id, inline: true },
-        { name: t(lang, "createdAt"), value: `<t:${Math.floor(user.createdTimestamp / 1000)}:R>`, inline: true }
+        {
+          name: t(lang, "createdAt"),
+          value: `<t:${Math.floor(user.createdTimestamp / 1000)}:R>`,
+          inline: true
+        }
       )
       .setTimestamp();
 
     if (member) {
       embed.addFields(
-        { name: t(lang, "joinedAt"), value: member.joinedTimestamp ? `<t:${Math.floor(member.joinedTimestamp / 1000)}:R>` : "—", inline: true },
-        { name: t(lang, "roles"), value: member.roles.cache.filter(r => r.id !== interaction.guild!.id).map(r => r.toString()).slice(0, 10).join(", ") || "—", inline: false }
+        {
+          name: t(lang, "joinedAt"),
+          value: member.joinedTimestamp
+            ? `<t:${Math.floor(member.joinedTimestamp / 1000)}:R>`
+            : "—",
+          inline: true
+        },
+        {
+          name: t(lang, "roles"),
+          value:
+            member.roles.cache
+              .filter((r) => r.id !== interaction.guild!.id)
+              .map((r) => r.toString())
+              .slice(0, 10)
+              .join(", ") || "—",
+          inline: false
+        }
       );
     }
 

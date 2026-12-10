@@ -32,16 +32,21 @@ const command: CommandType = {
 
     const user = isSlash(interaction)
       ? interaction.options.getUser("user", true)
-      : interaction.mentions.users.first() || await client.users.fetch(args?.[0] || "").catch(() => null);
+      : interaction.mentions.users.first() ||
+        (await client.users.fetch(args?.[0] || "").catch(() => null));
 
-    if (!user) return reply(interaction, { content: t(lang, "invalidUser"), ephemeral: true });
+    if (!user) {
+      return reply(interaction, { content: t(lang, "invalidUser"), ephemeral: true });
+    }
 
     const reason = isSlash(interaction)
       ? interaction.options.getString("reason") || t(lang, "reasonDefault")
       : args?.slice(1).join(" ") || t(lang, "reasonDefault");
 
     try {
-      await interaction.guild.members.ban(user.id, { reason: `${getAuthor(interaction).tag}: ${reason}` });
+      await interaction.guild.members.ban(user.id, {
+        reason: `${getAuthor(interaction).tag}: ${reason}`
+      });
       await reply(interaction, {
         embeds: [
           new EmbedBuilder()

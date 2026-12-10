@@ -32,11 +32,15 @@ const command: CommandType = {
     if (!interaction.guild) return;
     const lang = await getGuildLanguage(client, interaction.guild.id);
 
-    const member = (isSlash(interaction)
-      ? interaction.options.getMember("user")
-      : interaction.mentions.members?.first()) as GuildMember | null;
+    const member = (
+      isSlash(interaction)
+        ? interaction.options.getMember("user")
+        : interaction.mentions.members?.first()
+    ) as GuildMember | null;
 
-    if (!member) return reply(interaction, { content: t(lang, "invalidUser"), ephemeral: true });
+    if (!member) {
+      return reply(interaction, { content: t(lang, "invalidUser"), ephemeral: true });
+    }
 
     const durationStr = isSlash(interaction)
       ? interaction.options.getString("duration", true)
@@ -44,7 +48,10 @@ const command: CommandType = {
 
     const ms = parseDuration(durationStr);
     if (!ms || ms < 5000 || ms > 28 * 86_400_000) {
-      return reply(interaction, { content: "Invalid duration (5s – 28d). Example: `10m`, `1h`, `1d`", ephemeral: true });
+      return reply(interaction, {
+        content: "Invalid duration (5s – 28d). Example: `10m`, `1h`, `1d`",
+        ephemeral: true
+      });
     }
 
     const reason = isSlash(interaction)
@@ -57,11 +64,13 @@ const command: CommandType = {
         embeds: [
           new EmbedBuilder()
             .setColor(0xfaa61a)
-            .setDescription(t(lang, "timeoutSuccess", {
-              user: member.user.tag,
-              duration: formatDuration(ms),
-              reason
-            }))
+            .setDescription(
+              t(lang, "timeoutSuccess", {
+                user: member.user.tag,
+                duration: formatDuration(ms),
+                reason
+              })
+            )
         ]
       });
     } catch {

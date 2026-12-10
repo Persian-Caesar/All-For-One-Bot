@@ -20,8 +20,8 @@ const command: CommandType = {
     const lang = await getGuildLanguage(client, interaction.guild.id);
     const g = interaction.guild;
 
-    const text = g.channels.cache.filter(c => c.type === ChannelType.GuildText).size;
-    const voice = g.channels.cache.filter(c => c.type === ChannelType.GuildVoice).size;
+    const text = g.channels.cache.filter((c) => c.type === ChannelType.GuildText).size;
+    const voice = g.channels.cache.filter((c) => c.type === ChannelType.GuildVoice).size;
 
     const embed = new EmbedBuilder()
       .setColor(0x5865f2)
@@ -33,7 +33,11 @@ const command: CommandType = {
         { name: t(lang, "boostLevel"), value: `${g.premiumTier}`, inline: true },
         { name: t(lang, "channels"), value: `💬 ${text} | 🔊 ${voice}`, inline: true },
         { name: t(lang, "roles"), value: `${g.roles.cache.size}`, inline: true },
-        { name: t(lang, "createdAt"), value: `<t:${Math.floor(g.createdTimestamp / 1000)}:R>`, inline: true }
+        {
+          name: t(lang, "createdAt"),
+          value: `<t:${Math.floor(g.createdTimestamp / 1000)}:R>`,
+          inline: true
+        }
       )
       .setFooter({ text: `ID: ${g.id}` })
       .setTimestamp();

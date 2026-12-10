@@ -1,16 +1,25 @@
-import { Collection, Message } from "discord.js";
+import { Collection, Message, PermissionsBitField } from "discord.js";
 import DiscordClient from "../../classes/Client";
 import { CommandType } from "../../types";
 import error from "../../utils/error";
 
-export default async function messageCreate(client: DiscordClient, message: Message) {
+export default async function messageCreate(
+  client: DiscordClient,
+  message: Message
+) {
   if (message.author.bot || !message.guild) return;
 
-  // Get custom prefix if set
+  // Resolve prefix (guild override > global)
   let prefix = client.config.prefix;
   if (client.db) {
-    const settings = await client.db.get<any>(`guilds.${message.guild.id}`);
-    if (settings?.prefix) prefix = settings.prefix;
+    try {
+      const settings = await client.db.get<{ prefix?: string }>(
+        `guilds.${message.guild.id}`
+      );
+      if (settings?.prefix) prefix = settings.prefix;
+    } catch {
+      /* use default */
+    }
   }
 
   if (!message.content.startsWith(prefix)) return;
@@ -21,7 +30,9 @@ export default async function messageCreate(client: DiscordClient, message: Mess
 
   const command =
     (client.commands.get(name) as CommandType | undefined) ||
-    ([...client.commands.values()].find((c) => c.aliases?.includes(name)) as CommandType | undefined);
+    ([...client.commands.values()].find((c) =>
+      c.aliases?.includes(name)
+    ) as CommandType | undefined);
 
   if (!command || command.only_message === false) return;
 
@@ -30,16 +41,30 @@ export default async function messageCreate(client: DiscordClient, message: Mess
     client.cooldowns.set(command.data.name, new Collection());
   }
   const timestamps = client.cooldowns.get(command.data.name)!;
-  const cd = (command.cooldown ?? 3) * 1000;
+  const cdMs = (command.cooldown ?? 3) * 1000;
 
   if (timestamps.has(message.author.id)) {
-    const exp = timestamps.get(message.author.id)! + cd;
-    if (Date.now() < exp) return;
+    const expires = timestamps.get(message.author.id)! + cdMs;
+    if (Date.now() < expires) return;
   }
   timestamps.set(message.author.id, Date.now());
-  setTimeout(() => timestamps.delete(message.author.id), cd);
+  setTimeout(() => timestamps.delete(message.author.id), cdMs);
 
-  if (command.only_owner && !client.config.owners.includes(message.author.id)) return;
+  if (
+    command.only_owner &&
+    !client.config.owners.includes(message.author.id)
+  ) {
+    return;
+  }
+
+  // Member permission check
+  if (
+    command.data.default_member_permissions &&
+    message.member &&
+    !message.member.permissions.has(command.data.default_member_permissions)
+  ) {
+    return;
+  }
 
   try {
     await command.run(client, message, args);

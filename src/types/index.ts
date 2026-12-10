@@ -20,6 +20,8 @@ export interface CommandOption {
   options?: CommandOption[];
   channel_types?: number[];
   autocomplete?: boolean;
+  min_value?: number;
+  max_value?: number;
 }
 
 export interface CommandType {
@@ -35,19 +37,30 @@ export interface CommandType {
   aliases?: string[];
   cooldown?: number;
   only_owner?: boolean;
+  /** default true */
   only_slash?: boolean;
+  /** default true */
   only_message?: boolean;
   run: (
     client: DiscordClient,
     interaction: ChatInputCommandInteraction | Message,
     args?: string[]
-  ) => Promise<any>;
-  autocomplete?: (client: DiscordClient, interaction: AutocompleteInteraction) => Promise<any>;
+  ) => Promise<unknown>;
+  autocomplete?: (
+    client: DiscordClient,
+    interaction: AutocompleteInteraction
+  ) => Promise<unknown>;
 }
 
 export interface GuildSettings {
   language: Language;
-  prefix: string;
+  prefix?: string;
   logChannel?: string;
   muteRole?: string;
+}
+
+export interface EventModule {
+  name: string;
+  once?: boolean;
+  execute: (client: DiscordClient, ...args: any[]) => Promise<unknown> | unknown;
 }

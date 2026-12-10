@@ -50,12 +50,16 @@ const command: CommandType = {
       if (action === "lock") {
         await channel.permissionOverwrites.edit(everyone, { SendMessages: false });
         await reply(interaction, {
-          embeds: [new EmbedBuilder().setColor(0xed4245).setDescription(t(lang, "lockSuccess"))]
+          embeds: [
+            new EmbedBuilder().setColor(0xed4245).setDescription(t(lang, "lockSuccess"))
+          ]
         });
       } else {
         await channel.permissionOverwrites.edit(everyone, { SendMessages: null });
         await reply(interaction, {
-          embeds: [new EmbedBuilder().setColor(0x57f287).setDescription(t(lang, "unlockSuccess"))]
+          embeds: [
+            new EmbedBuilder().setColor(0x57f287).setDescription(t(lang, "unlockSuccess"))
+          ]
         });
       }
     } catch {

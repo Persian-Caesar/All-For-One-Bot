@@ -1,5 +1,4 @@
 export default {
-  // General
   success: "✅ موفقیت‌آمیز",
   error: "❌ خطا",
   noPermission: "شما دسترسی لازم برای استفاده از این دستور را ندارید.",
@@ -11,23 +10,20 @@ export default {
   invalidRole: "لطفاً یک رول معتبر وارد کنید.",
   notInGuild: "این دستور فقط در سرور قابل استفاده است.",
   somethingWrong: "مشکلی پیش آمد. لطفاً بعداً دوباره تلاش کنید.",
+  databaseUnavailable: "دیتابیس در دسترس نیست. لطفاً بعداً تلاش کنید.",
 
-  // Ping
   pingTitle: "🏓 پونگ!",
   botLatency: "تأخیر ربات",
   apiLatency: "تأخیر API",
 
-  // Help
   helpTitle: "📖 منوی راهنما",
   helpDescription: "لیست دستورات موجود.\nاز `/{command}` یا `{prefix}{command}` استفاده کنید",
   helpFooter: "تعداد کل دستورات: {count} • زبان: فارسی",
 
-  // Language
   langSet: "زبان سرور به **فارسی** تغییر کرد.",
   langCurrent: "زبان فعلی سرور: **فارسی**",
   langInvalid: "زبان نامعتبر است. زبان‌های موجود: `en` ، `fa`",
 
-  // Moderation
   banSuccess: "**{user}** بن شد.\nدلیل: {reason}",
   banFail: "بن کردن کاربر ناموفق بود.",
   kickSuccess: "**{user}** کیک شد.\nدلیل: {reason}",
@@ -42,7 +38,6 @@ export default {
   unlockSuccess: "🔓 قفل چنل باز شد.",
   reasonDefault: "دلیلی وارد نشده",
 
-  // Info
   serverInfoTitle: "اطلاعات سرور",
   userInfoTitle: "اطلاعات کاربر",
   owner: "صاحب سرور",
@@ -54,12 +49,10 @@ export default {
   boostLevel: "سطح بوست",
   verification: "سطح تأیید",
 
-  // Config
   configTitle: "تنظیمات سرور",
   prefixSet: "پیشوند به `{prefix}` تغییر کرد",
   logChannelSet: "چنل لاگ به {channel} تنظیم شد",
 
-  // Categories
   cat_moderation: "مدیریت",
   cat_utility: "ابزارها",
   cat_admin: "ادمین"

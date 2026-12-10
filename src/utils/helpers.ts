@@ -3,41 +3,67 @@ import {
   Message,
   GuildMember,
   User,
-  TextChannel
+  InteractionReplyOptions,
+  MessageReplyOptions,
+  MessageFlags
 } from "discord.js";
 
-export function isSlash(interaction: ChatInputCommandInteraction | Message): interaction is ChatInputCommandInteraction {
+export function isSlash(
+  interaction: ChatInputCommandInteraction | Message
+): interaction is ChatInputCommandInteraction {
   return "commandName" in interaction;
 }
 
-export function getAuthor(interaction: ChatInputCommandInteraction | Message): User {
+export function getAuthor(
+  interaction: ChatInputCommandInteraction | Message
+): User {
   return isSlash(interaction) ? interaction.user : interaction.author;
 }
 
-export function getMember(interaction: ChatInputCommandInteraction | Message): GuildMember | null {
-  return interaction.member as GuildMember | null;
+export function getMember(
+  interaction: ChatInputCommandInteraction | Message
+): GuildMember | null {
+  return (interaction.member as GuildMember) ?? null;
 }
 
+/**
+ * Unified reply helper for slash + message commands.
+ * Supports ephemeral for slash via flags.
+ */
 export async function reply(
   interaction: ChatInputCommandInteraction | Message,
-  options: any
+  options: (InteractionReplyOptions | MessageReplyOptions) & { ephemeral?: boolean }
 ) {
   if (isSlash(interaction)) {
-    if (interaction.deferred || interaction.replied) {
-      return interaction.editReply(options);
+    const payload = { ...options } as InteractionReplyOptions;
+    if (options.ephemeral) {
+      payload.flags = MessageFlags.Ephemeral;
+      delete (payload as any).ephemeral;
     }
-    return interaction.reply(options);
+    if (interaction.deferred || interaction.replied) {
+      return interaction.editReply(payload);
+    }
+    return interaction.reply(payload);
   }
-  return interaction.reply(options);
+
+  const msgOptions = { ...options } as MessageReplyOptions;
+  delete (msgOptions as any).ephemeral;
+  delete (msgOptions as any).flags;
+  return interaction.reply(msgOptions);
 }
 
 export function parseDuration(input: string): number | null {
-  const match = input.match(/^(\d+)(s|m|h|d)$/i);
+  const match = input.trim().match(/^(\d+)(s|m|h|d)$/i);
   if (!match) return null;
-  const value = parseInt(match[1]);
+  const value = parseInt(match[1], 10);
   const unit = match[2].toLowerCase();
-  const multipliers: Record<string, number> = { s: 1000, m: 60_000, h: 3_600_000, d: 86_400_000 };
-  return value * (multipliers[unit] || 0);
+  const multipliers: Record<string, number> = {
+    s: 1000,
+    m: 60_000,
+    h: 3_600_000,
+    d: 86_400_000
+  };
+  return value * (multipliers[unit] ?? 0);
 }
 
 export function formatDuration(ms: number): string {

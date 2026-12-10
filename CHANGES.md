@@ -1,19 +1,22 @@
-# Full Rewrite – Professional Bilingual Manager Bot
+# Changelog
 
-## What changed
-- Complete rewrite from scratch
-- Professional class-based TypeScript architecture
-- Full bilingual support (English + Persian) with per-guild language setting
-- Clean i18n system (`locales/en.ts` + `locales/fa.ts`)
-- Focused on **server management** features
-- Music player completely removed (never included)
-- Modern development workflow (nodemon + tsx)
+## 1.0.1 — Phase 0 Foundation
 
-## Commands included
-- Utility: ping, help, serverinfo, userinfo
-- Moderation: ban, kick, timeout, clear, lock
-- Admin: language
+### Critical fixes
+- Controlled startup: database fully initialized before login
+- Removed fire-and-forget DB init from Client constructor
+- Event naming aligned with discord.js v14 (clientReady)
+- Runtime permission checks for slash and message commands
+- Robust command/event loaders with isolated failures
 
-## Ready for expansion
-You can easily add more commands following the existing pattern.
-Just use `t(lang, "key")` for any user-facing string.
+### Improvements
+- Typed AppConfig
+- Safer reply() helper (MessageFlags ephemeral)
+- Database-null guards for settings commands
+- Foundation audit document (docs/FOUNDATION.md)
+- Development standards for commands, events, i18n, logging
+
+### Retained
+- Full bilingual system
+- All moderation and utility commands
+- Prefix + slash dual support
