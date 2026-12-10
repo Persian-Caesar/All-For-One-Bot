@@ -1,71 +1,77 @@
-# All For One Bot
-This source is full discord bot and can do anything you want.
+# All For One Bot (TypeScript)
 
----
+Converted version of the original All-For-One Discord Bot by Sobhan-SRZA / Persian Caesar.
 
-## Contact
-<div align="center">
-  <a href="https://srza.ir" target="_blank">
-   <img align="left" src="https://raw.githubusercontent.com/Sobhan-SRZA/Sobhan-SRZA/refs/heads/main/images/social.png" alt="Sobhan-SRZA social" width=400px>
-  </a>
+## Features
+- Slash commands + message commands support
+- Economy system
+- Music player (discord-player + youtubei)
+- Fun games (tictactoe, rps, 8ball, ...)
+- Admin tools (clear, lock, post, setup for welcome/ticket/stats/auto-reaction...)
+- Ticket system
+- Auto thread / auto reaction / only-media channels
+- Chat bot
+- NSFW commands (original storage kept)
+- And more...
 
-  <a href="https://t.me/d_opa_mine" target="_blank">
-   <img alt="Telegram"
-    src="https://raw.githubusercontent.com/Sobhan-SRZA/Sobhan-SRZA/refs/heads/main/images/telegram-ch.svg"
-    height="30" />
-  </a>
+## Folder Structure (cleaned)
+```
+src/
+├── index.ts              # Entry point
+├── config.ts             # Bot configuration
+├── types/                # TypeScript interfaces
+├── commands/             # Commands by category (lowercase)
+│   ├── admin/
+│   ├── economy/
+│   ├── fun/
+│   ├── misc/
+│   ├── music/
+│   ├── nsfw/
+│   └── owner/
+├── events/               # Events organized by domain
+│   ├── client/
+│   ├── guild/
+│   ├── interaction/
+│   ├── message/
+│   ├── player/
+│   ├── ticket/
+│   └── stats/
+├── handlers/             # Loaders (database, commands, events)
+├── utils/                # Shared utilities (post, error, loadCommand...)
+├── functions/            # Complex helpers / generators
+└── storage/              # JSON data (economy levels, emotes, nsfw lists, ...)
+```
 
-  <a href="https://t.me/Sobhan_SRZA" target="_blank">
-   <img alt="Telegram"
-    src="https://raw.githubusercontent.com/Sobhan-SRZA/Sobhan-SRZA/refs/heads/main/images/telegram-ac.svg"
-    height="30" />
-  </a>
+## Setup & Development
 
-  <a href="https://www.instagram.com/mr.sinre?igsh=cWk1aHdhaGRnOGg%3D&utm_source=qr" target="_blank">
-   <img alt="Instagram"
-    src="https://raw.githubusercontent.com/Sobhan-SRZA/Sobhan-SRZA/refs/heads/main/images/instagram.svg"
-    height="30" />
-  </a>
+1. Copy `.env.example` to `.env` and fill your bot token + settings.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. **Development (recommended)** – auto restart with nodemon + tsx:
+   ```bash
+   npm run dev
+   ```
+   or
+   ```bash
+   npm run dev:tsx
+   ```
+4. Production build:
+   ```bash
+   npm run build
+   npm start
+   ```
 
-  <a href="https://www.twitch.tv/sobhan_srza" target="_blank">
-   <img alt="Twitch"
-    src="https://raw.githubusercontent.com/Sobhan-SRZA/Sobhan-SRZA/refs/heads/main/images/twitch.svg"
-    height="30" />
-  </a>
+## Notes on conversion
+- All folder names normalized to lowercase.
+- Full type safety for Client, Commands and Events.
+- Original Persian messages and features preserved where converted.
+- Many original command files still need full porting (structure is ready – just follow the pattern of `src/commands/misc/ping.ts`).
+- Database uses quick.db (JSON by default). MySQL / Mongo drivers supported.
+- Music uses discord-player v7 + Youtubei extractor.
 
-  <a href="https://www.youtube.com/@mr_sinre?app=desktop&sub_confirmation=1" target="_blank">
-   <img alt="YouTube"
-    src="https://raw.githubusercontent.com/Sobhan-SRZA/Sobhan-SRZA/refs/heads/main/images/youtube.svg"
-    height="30" />
-  </a>
-  
-  <a href="https://github.com/Sobhan-SRZA" target="_blank">
-   <img alt="Github"
-    src="https://raw.githubusercontent.com/Sobhan-SRZA/Sobhan-SRZA/refs/heads/main/images/github.svg"
-    height="30" />
-  </a>
-  
-  <p align="left">
-   <a href="https://discord.gg/xh2S2h67UW" target="_blank">
-    <img src="https://discord.com/api/guilds/1054814674979409940/widget.png?style=banner2" alt="pc-development.png">
-   </a>
-  </p>
+## License
+BSD 3-Clause – original authors: Sobhan-SRZA (mr.sinre) & Persian Caesar.
 
-  <p align="right">
-   <a href="https://discord.gg/54zDNTAymF" target="_blank">
-    <img src="https://discord.com/api/guilds/1181764925874507836/widget.png?style=banner2" alt="pc-club.png">
-   </a>
-  </p>
-
-  <div align="center">
-   <a href="https://discord.com/users/865630940361785345" target="_blank">
-    <img alt="My Discord Account" src="https://discord.c99.nl/widget/theme-1/865630940361785345.png" />
-   </a>
-    <a href="https://discord.com/users/986314682547716117" target="_blank" align="right">
-    <img alt="Team Discord Account" src="https://discord.c99.nl/widget/theme-1/986314682547716117.png" />
-   </a>
-  </div>
-
- </div>
-
-</div>
+Please mention "Persian Caesar" when using this code.

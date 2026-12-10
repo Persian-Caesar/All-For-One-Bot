@@ -1,8 +1,14 @@
-dist
-node_modules
+node_modules/
+dist/
 .env
 package-lock.json
+yarn.lock
+pnpm-lock.yaml
 quickdb.json
 *.zip
 *.rar
 project_snapshot.txt
+.DS_Store
+*.log
+coverage/
+.nyc_output/
