@@ -9,7 +9,7 @@
     "build": "tsc",
     "start:build": "npm run build && node .",
     "start": "node .",
-    "dev": "npx nodemon -x ts-node -e ts src"
+    "dev": "npx nodemon -x ts-node -e ts index.ts"
   },
   "bugs": {
     "url": "https://github.com/Sobhan-SRZA/All-For-One-Bot/issues"
