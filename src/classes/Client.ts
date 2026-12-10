@@ -8,18 +8,15 @@ import {
 import { CommandType } from "../types";
 import Database from "./Database";
 import config, { AppConfig } from "../config";
+import CommandRegistry from "../infrastructure/registry/CommandRegistry";
 
-/**
- * Extended Discord client.
- * Database is NOT initialized in the constructor.
- * Call `client.initDatabase()` during controlled startup before login.
- */
 export default class DiscordClient extends Client {
   commands: Collection<string, CommandType> = new Collection();
   cooldowns: Collection<string, Collection<string, number>> = new Collection();
   config: AppConfig = config;
   db: Database | null = null;
-  ready: boolean = false;
+  ready = false;
+  registry = new CommandRegistry();
 
   constructor(options?: ClientOptions) {
     super(
@@ -44,20 +41,15 @@ export default class DiscordClient extends Client {
         }
       }
     );
-
     this.token = this.config.token;
   }
 
-  /** Controlled database initialization – must be awaited before login */
   async initDatabase(): Promise<void> {
     const loadDB = (await import("../utils/database")).default;
     const instance = await loadDB();
-    if (instance) {
-      this.db = new Database(instance);
-    }
+    if (instance) this.db = new Database(instance);
   }
 
-  /** Returns true only when database layer is usable */
   get isDatabaseReady(): boolean {
     return this.db !== null;
   }

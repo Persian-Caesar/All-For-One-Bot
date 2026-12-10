@@ -1,7 +1,7 @@
 import { ApplicationCommandType, EmbedBuilder, ChannelType } from "discord.js";
 import { CommandType } from "../../types";
 import { getGuildLanguage, t } from "../../utils/i18n";
-import { reply } from "../../utils/helpers";
+import { Responder } from "../../infrastructure/respond/Responder";
 
 const command: CommandType = {
   data: {
@@ -12,14 +12,12 @@ const command: CommandType = {
   category: "utility",
   aliases: ["si", "server", "guild"],
   cooldown: 8,
-  only_slash: true,
-  only_message: true,
+  guildOnly: true,
 
-  async run(client, interaction) {
-    if (!interaction.guild) return;
-    const lang = await getGuildLanguage(client, interaction.guild.id);
-    const g = interaction.guild;
-
+  async run(client, ctx) {
+    if (!ctx.guild) return;
+    const lang = await getGuildLanguage(client, ctx.guild.id);
+    const g = ctx.guild;
     const text = g.channels.cache.filter((c) => c.type === ChannelType.GuildText).size;
     const voice = g.channels.cache.filter((c) => c.type === ChannelType.GuildVoice).size;
 
@@ -33,16 +31,12 @@ const command: CommandType = {
         { name: t(lang, "boostLevel"), value: `${g.premiumTier}`, inline: true },
         { name: t(lang, "channels"), value: `💬 ${text} | 🔊 ${voice}`, inline: true },
         { name: t(lang, "roles"), value: `${g.roles.cache.size}`, inline: true },
-        {
-          name: t(lang, "createdAt"),
-          value: `<t:${Math.floor(g.createdTimestamp / 1000)}:R>`,
-          inline: true
-        }
+        { name: t(lang, "createdAt"), value: `<t:${Math.floor(g.createdTimestamp / 1000)}:R>`, inline: true }
       )
       .setFooter({ text: `ID: ${g.id}` })
       .setTimestamp();
 
-    await reply(interaction, { embeds: [embed] });
+    await Responder.from(ctx).embed(embed);
   }
 };
 

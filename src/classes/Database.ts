@@ -1,13 +1,9 @@
 import { QuickDB } from "quick.db";
 
-/**
- * Thin typed wrapper around QuickDB.
- * All methods are async-safe and return predictable values.
- */
 export default class Database {
   constructor(public readonly db: QuickDB) {}
 
-  has(key: string): Promise<boolean> {
+  has(key: string) {
     return this.db.has(key);
   }
 

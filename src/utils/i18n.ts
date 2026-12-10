@@ -5,7 +5,6 @@ import DiscordClient from "../classes/Client";
 import config from "../config";
 
 const locales = { en, fa } as const;
-
 export type TranslationKey = keyof typeof en;
 
 export async function getGuildLanguage(
@@ -28,19 +27,8 @@ export function t(
 ): string {
   const dict = locales[lang] || locales.en;
   let text: string = (dict as any)[key] ?? (locales.en as any)[key] ?? String(key);
-
   for (const [k, v] of Object.entries(vars)) {
     text = text.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
   }
   return text;
-}
-
-export async function translate(
-  client: DiscordClient,
-  guildId: string | null | undefined,
-  key: TranslationKey,
-  vars: Record<string, string | number> = {}
-): Promise<string> {
-  const lang = await getGuildLanguage(client, guildId);
-  return t(lang, key, vars);
 }

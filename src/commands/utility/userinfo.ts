@@ -5,7 +5,8 @@ import {
 } from "discord.js";
 import { CommandType } from "../../types";
 import { getGuildLanguage, t } from "../../utils/i18n";
-import { isSlash, reply } from "../../utils/helpers";
+import { isSlash } from "../../utils/helpers";
+import { Responder } from "../../infrastructure/respond/Responder";
 
 const command: CommandType = {
   data: {
@@ -13,29 +14,23 @@ const command: CommandType = {
     description: "Show user information / اطلاعات کاربر",
     type: ApplicationCommandType.ChatInput,
     options: [
-      {
-        name: "user",
-        description: "Target user",
-        type: ApplicationCommandOptionType.User,
-        required: false
-      }
+      { name: "user", description: "Target user", type: ApplicationCommandOptionType.User, required: false }
     ]
   },
   category: "utility",
   aliases: ["ui", "whois", "user"],
   cooldown: 6,
-  only_slash: true,
-  only_message: true,
+  guildOnly: true,
 
-  async run(client, interaction, args) {
-    if (!interaction.guild) return;
-    const lang = await getGuildLanguage(client, interaction.guild.id);
+  async run(client, ctx, args) {
+    if (!ctx.guild) return;
+    const lang = await getGuildLanguage(client, ctx.guild.id);
 
-    const user = isSlash(interaction)
-      ? interaction.options.getUser("user") || interaction.user
-      : interaction.mentions.users.first() || interaction.author;
+    const user = isSlash(ctx)
+      ? ctx.options.getUser("user") || ctx.user
+      : ctx.mentions.users.first() || ctx.author;
 
-    const member = await interaction.guild.members.fetch(user.id).catch(() => null);
+    const member = await ctx.guild.members.fetch(user.id).catch(() => null);
 
     const embed = new EmbedBuilder()
       .setColor(0x5865f2)
@@ -44,11 +39,7 @@ const command: CommandType = {
       .addFields(
         { name: "Tag", value: user.tag, inline: true },
         { name: "ID", value: user.id, inline: true },
-        {
-          name: t(lang, "createdAt"),
-          value: `<t:${Math.floor(user.createdTimestamp / 1000)}:R>`,
-          inline: true
-        }
+        { name: t(lang, "createdAt"), value: `<t:${Math.floor(user.createdTimestamp / 1000)}:R>`, inline: true }
       )
       .setTimestamp();
 
@@ -65,7 +56,7 @@ const command: CommandType = {
           name: t(lang, "roles"),
           value:
             member.roles.cache
-              .filter((r) => r.id !== interaction.guild!.id)
+              .filter((r) => r.id !== ctx.guild!.id)
               .map((r) => r.toString())
               .slice(0, 10)
               .join(", ") || "—",
@@ -74,7 +65,7 @@ const command: CommandType = {
       );
     }
 
-    await reply(interaction, { embeds: [embed] });
+    await Responder.from(ctx).embed(embed);
   }
 };
 

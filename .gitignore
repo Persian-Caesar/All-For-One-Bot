@@ -12,4 +12,3 @@ project_snapshot.txt
 .DS_Store
 *.log
 coverage/
-.nyc_output/
