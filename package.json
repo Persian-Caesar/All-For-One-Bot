@@ -1,6 +1,6 @@
 {
   "name": "discord-manager-bot",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "description": "Professional bilingual (Persian/English) Discord server management bot. Moderation, utility, logging and more.",
   "main": "dist/index.js",
   "license": "BSD-3-Clause",
