@@ -50,7 +50,7 @@ configDotenv();
 // Load discord client
 const
     client = new DiscordClient(),
-    handle = readdirSync(__dirname + "/src/handlers").filter(file => file.endsWith(".js")),
+    handle = readdirSync(__dirname + "/src/handlers").filter(files => files.endsWith(".js") || files.endsWith(".ts")),
     packageJSON: PackageJson = JSON.parse(readFileSync("./package.json", "utf8"));
 
 // Login 
@@ -68,7 +68,7 @@ const main = async () => {
         );
         post("Logging into the BOT...", "S");
         for (const file of handle) {
-            const handlerFile = await import(`./src/handlers/${file}`);
+            const handlerFile = await import(__dirname + `/src/handlers/${file}`);
             const handler = handlerFile.default || handlerFile;
             await handler(client);
             amount++;

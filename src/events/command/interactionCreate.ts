@@ -1,4 +1,5 @@
 import {
+  ChatInputCommandInteraction,
   Interaction,
   MessageFlags
 } from "discord.js";
@@ -31,19 +32,17 @@ export default async (client: DiscordClient, interaction: Interaction) => {
 
         // Check command perms
         if (interaction.guild)
-          if (await checkCmdPerms(interaction, command))
+          if (await checkCmdPerms(interaction as ChatInputCommandInteraction, command))
             return;
 
         // Command cooldown
-        if (await checkCmdCooldown(interaction, command))
+        if (await checkCmdCooldown(interaction as ChatInputCommandInteraction, command))
           return;
 
         // Use flags conditionally
-        const hasEphemeralOption = command.data.options?.some(option =>
-          option.name === "ephemeral" ||
-          (option.type === 1 && option.options?.some(subOption => subOption.name === "ephemeral"))
-        );
-        if (hasEphemeralOption) 
+        const hasEphemeralOption = (interaction as ChatInputCommandInteraction).options.getString("ephemeral");
+
+        if (hasEphemeralOption)
           await repeatAction(async () => {
             return await interaction.deferReply({
               flags: MessageFlags.Ephemeral,
@@ -52,7 +51,7 @@ export default async (client: DiscordClient, interaction: Interaction) => {
           }) // 3 tries to defer reply
 
         await db.add("totalCommandsUsed", 1);
-        return await command.run(client, interaction);
+        return await command.run(client, interaction as any);
       }
     }
   } catch (e: any) {

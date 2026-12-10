@@ -4,9 +4,9 @@ import post from "../functions/post";
 
 export default async (client: DiscordClient) => {
   let amount: number = 0;
-  const path = `${process.cwd()}/dist/src/events`;
+  const path = `${process.cwd()}/src/events`;
   for (const dirs of readdirSync(path)) {
-    const events = readdirSync(`${path}/${dirs}`).filter(files => files.endsWith(".js"));
+    const events = readdirSync(`${path}/${dirs}`).filter(files => files.endsWith(".js") || files.endsWith(".ts"));
     for (const file of events) {
       const eventModule = await import(`${path}/${dirs}/${file}`);
       const event = eventModule.default || eventModule;

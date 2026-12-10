@@ -74,8 +74,8 @@ const command: CommandType = {
       switch (Subcommand) {
         case "bot-channels": {
           const
-            whiteListChannel = interaction instanceof CommandInteraction && interaction.options instanceof CommandInteractionOptionResolver ? interaction.options.getChannel("white-list") : args![1],
-            blackListChannel = interaction instanceof CommandInteraction && interaction.options instanceof CommandInteractionOptionResolver ? interaction.options.getChannel("black-list") : args![2],
+            whiteListChannel = interaction instanceof Message ? args![1] : interaction.options.getChannel("white-list"),
+            blackListChannel = interaction instanceof Message ? args![2] : interaction.options.getChannel("black-list"),
             embed = new EmbedBuilder()
               .setAuthor({ name: "Admin Panel | bot-channels" })
               .setColor(HexToNumber(EmbedData.color.theme));

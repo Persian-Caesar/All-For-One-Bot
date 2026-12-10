@@ -9,7 +9,7 @@ export default async (client: DiscordClient) => {
     try {
         const commandTypes = ["only_message", "only_slash"] as const;
         commandTypes.forEach(async (type) => {
-            await loadCommand(`${process.cwd()}/dist/src/commands`, type, client.commands);
+            await loadCommand(`${process.cwd()}/src/commands`, type, client.commands);
             post(`${client.commands.filter(a => a[type]).size}`.cyan + ` ${capitalize(type.replace("only_", ""))} Commands Is Loaded!!`.green, "S");
         });
     } catch (e: any) {
@@ -22,7 +22,7 @@ async function loadCommand(dirname: string, type: "only_slash" | "only_message",
     try {
         for (const dirs of readdirSync(dirname)) {
             const commandFiles = readdirSync(`${dirname}/${dirs}`)
-                .filter(files => files.endsWith(".js"));
+                .filter(files => files.endsWith(".js") || files.endsWith(".ts"));
 
             for (const file of commandFiles) {
                 const commandData = await import(`${dirname}/${dirs}/${file}`);

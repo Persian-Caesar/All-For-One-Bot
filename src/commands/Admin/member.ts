@@ -5,6 +5,7 @@ import {
   BulkBanOptions,
   ButtonBuilder,
   ButtonStyle,
+  ChatInputCommandInteraction,
   ComponentType,
   EmbedBuilder,
   GuildMember,
@@ -52,7 +53,7 @@ const command: CommandType = {
         guild = interaction.guild!,
         issuer = interaction.member as GuildMember,
         botMember = await guild.members.fetchMe(),
-        subcommand = getOption<string>(interaction, "getSubcommand", undefined, 0, args),
+        subcommand = interaction instanceof ChatInputCommandInteraction ? interaction.options.getSubcommand() : args![0],
         db = client.db!;
 
       switch (subcommand) {
@@ -532,7 +533,7 @@ const command: CommandType = {
 
         case "infromation": {
           const
-            targetMember = getMember(interaction, getOption<any>(interaction, "getMember", "user", 1, args)!)!,
+            targetMember = getMember(interaction, getOption<any>(interaction, "getMember", "user", 1, args) || interaction.member)!,
             infoEmbed = new EmbedBuilder()
               .setTitle("🔍 اطلاعات کاربر")
               .setThumbnail(targetMember.displayAvatarURL({ forceStatic: true, size: 1024 }))

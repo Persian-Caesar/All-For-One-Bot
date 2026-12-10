@@ -3,8 +3,6 @@ import {
   BaseInteraction,
   ButtonBuilder,
   ButtonStyle,
-  CommandInteraction,
-  CommandInteractionOptionResolver,
   EmbedBuilder,
   Guild,
   GuildChannel,
@@ -13,9 +11,10 @@ import {
   User,
   ApplicationCommandOptionType,
   ChannelType,
-  PermissionsBitField
+  PermissionsBitField,
+  ChatInputCommandInteraction
 } from "discord.js";
-import { CommandOptions } from "../types/types";
+import { CommandOptionMethod, CommandOptions } from "../types/types";
 import { CommandOption } from "../types/interfaces";
 import { Respondable } from "../types/types";
 import { PurgeTypes } from "../storage/array";
@@ -60,34 +59,19 @@ export function createConfirmationMessage(
 
 export function getOption<T>(
   interaction: Respondable,
-  method: "getMessage"
-    | "getFocused"
-    | "getMentionable"
-    | "getRole"
-    | "getUser"
-    | "getMember"
-    | "getAttachment"
-    | "getNumber"
-    | "getInteger"
-    | "getString"
-    | "getChannel"
-    | "getBoolean"
-    | "getSubcommandGroup"
-    | "getSubcommand",
+  method: CommandOptionMethod,
   optionName?: string,
   fallbackIndex?: number,
   args?: string[]
 ): T | null {
-  if (interaction instanceof CommandInteraction && interaction.options instanceof CommandInteractionOptionResolver)
-    // @ts-ignore
-    return interaction.options[method](optionName) as T;
+  if (interaction instanceof ChatInputCommandInteraction && optionName)
+    return interaction.options[method as "get"](optionName) as T;
 
   return args && args[fallbackIndex!] ? (args[fallbackIndex!] as unknown as T) : null;
 }
 
 export function getChannel(interaction: Respondable, optionName?: string, fallbackIndex?: number, args?: string[]) {
-  if (interaction instanceof CommandInteraction && interaction.options instanceof CommandInteractionOptionResolver)
-    // @ts-ignore
+  if (interaction instanceof ChatInputCommandInteraction && optionName)
     interaction.options.getChannel(optionName)
 
   return args && args[fallbackIndex!] ? (interaction.guild?.channels.cache.get(args[fallbackIndex!] as string) as GuildChannel) : null
