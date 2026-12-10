@@ -1,5 +1,5 @@
 import { QuickDB } from "quick.db";
-import config from "../../config";
+import config from "../config";
 import error from "./error";
 import post from "../functions/post";
 
@@ -45,7 +45,7 @@ export default async () => {
         // client.db = new Database(db);
         return db;
     } catch (e: any) {
-        post(`Database Doesn't Work!!`.red, "E", "red", "red")
+        post(`Database Doesn't Work!!`, "E", "red", "red")
         error(e);
     }
 }

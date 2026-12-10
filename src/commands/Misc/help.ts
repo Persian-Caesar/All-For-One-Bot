@@ -50,7 +50,7 @@ const command: CommandType = {
             }
           )
           .setColor("Blue")
-          .setDescription(`## Admin's Commands List:\n${cmds_info_list_str(client, "admin", client.config.discord.prefix)}\n\n## Member's Commands List:\n${cmds_info_list_str(client, "member", client.config.discord.prefix)}`)
+          .setDescription(`## Admin's Commands List:\n${cmds_info_list_str(client, "admin", client.config.prefix)}\n\n## Member's Commands List:\n${cmds_info_list_str(client, "member", client.config.prefix)}`)
           .setThumbnail(client.user!.displayAvatarURL({ forceStatic: true }));
 
       await response(interaction, {

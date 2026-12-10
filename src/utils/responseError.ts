@@ -1,5 +1,6 @@
 import {
   EmbedBuilder,
+  InteractionEditReplyOptions,
   InteractionReplyOptions,
   Message,
   MessageEditOptions,
@@ -40,7 +41,7 @@ export default async function responseError(
     if (isBaseInteraction(interaction)) {
       data.flags = MessageFlags.Ephemeral;
       if (isUpdateNeed && "editReply" in interaction)
-        return await repeatAction(async () => await interaction.editReply(data as InteractionReplyOptions))
+        return await repeatAction(async () => await interaction.editReply(data as InteractionEditReplyOptions))
 
       else if ("reply" in interaction)
         return await repeatAction(async () => await interaction.reply(data as InteractionReplyOptions));

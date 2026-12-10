@@ -4,7 +4,7 @@ import {
   loadImage,
   SKRSContext2D
 } from "@napi-rs/canvas";
-import { Jimp } from "jimp";
+import Jimp from "jimp";
 import error from "../utils/error";
 
 export default class GenerateKissImage {

@@ -46,8 +46,10 @@ const command: Command = {
     }
   ],
 
-  async run(client: BotClient, interaction: ChatInputCommandInteraction) {
+  async run(client, interaction) {
     try {
+      interaction = interaction as ChatInputCommandInteraction;
+      
       const type = interaction.options.getString("type", true);
       const channel = (interaction.options.getChannel("channel") || interaction.channel) as TextChannel;
       const role = (interaction.options.getMentionable("role-member") || interaction.guild!.roles.everyone) as Role;

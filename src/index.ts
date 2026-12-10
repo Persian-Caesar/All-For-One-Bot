@@ -73,3 +73,5 @@ process.on("unhandledRejection", (reason) => error(reason));
 process.on("rejectionHandled", (promise) => error(promise));
 process.on("uncaughtException", (e) => error(e));
 process.on("uncaughtExceptionMonitor", (e) => error(e));
+
+export default client;

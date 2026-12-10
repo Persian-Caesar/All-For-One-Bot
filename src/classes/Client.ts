@@ -7,7 +7,7 @@ import {
 } from "discord.js";
 import { CommandType } from "../types/interfaces";
 import Database from "./Database";
-import config from "../../config";
+import config from "../config";
 
 export default class DiscordClient extends Client {
     commands: Collection<string, CommandType>;
@@ -40,7 +40,8 @@ export default class DiscordClient extends Client {
         this.commands = new Collection();
         this.cooldowns = new Collection();
         this.config = config;
-        this.token = this.config.discord.token;
+        this.token = this.config.token;
+        this.db = null;
         (async () => {
             const
                 databaseFile = await import("../utils/database"),

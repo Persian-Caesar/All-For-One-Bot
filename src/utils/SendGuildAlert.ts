@@ -9,7 +9,7 @@ import { SendGuildAlert } from "../types/interfaces";
 import HexToNumber from "../functions/HexToNumber";
 import EmbedData from "../storage/embed";
 import GetInvite from "./GetInvite";
-import config from "../../config";
+import config from "../config";
 import error from "./error";
 
 export default async function SendGuildAlert({
@@ -28,11 +28,9 @@ export default async function SendGuildAlert({
       messageData: WebhookMessageCreateOptions = {};
 
     if (isWebhook) {
-      channel = new WebhookClient({ url: config.discord.support.webhook.url });
-      messageData.avatarURL = config.discord.support.webhook.avatar;
-      messageData.username = config.discord.support.webhook.username;
-      if (config.discord.support.webhook.threads.status)
-        messageData.threadId = config.discord.support.webhook.threads.status;
+      channel = new WebhookClient({ url: config.webhook.url });
+      messageData.avatarURL = config.webhook.avatar;
+      messageData.username = config.webhook.username;
     }
 
     else if (guildChannel)

@@ -37,8 +37,10 @@ const command: Command = {
     }
   ],
 
-  async run(client: BotClient, interaction: ChatInputCommandInteraction) {
+  async run(client, interaction, args) {
     try {
+      interaction = interaction as ChatInputCommandInteraction;
+      
       const channel = (interaction.options.getChannel("channel") || interaction.channel) as TextChannel;
       let amount = parseInt(interaction.options.getString("amount") || "100");
       if (isNaN(amount) || amount < 1) amount = 100;

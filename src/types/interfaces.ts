@@ -2,7 +2,7 @@ import {
     ApplicationCommandOptionType,
     ApplicationCommandType,
     ChannelType,
-    CommandInteraction,
+    ChatInputCommandInteraction,
     Guild,
     Message,
     PermissionsBitField,
@@ -60,7 +60,7 @@ export interface CommandType {
     only_owner?: boolean;
     only_slash?: boolean;
     only_message?: boolean;
-    run: (client: DiscordClient, interaction: CommandInteraction | Message, args?: string[]) => Promise<any>;
+    run: (client: DiscordClient, interaction: ChatInputCommandInteraction | Message, args?: string[]) => Promise<any>;
 };
 
 export interface Deletable {

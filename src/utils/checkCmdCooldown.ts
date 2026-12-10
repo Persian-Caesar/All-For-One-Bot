@@ -1,4 +1,5 @@
 import {
+  ChatInputCommandInteraction,
   Collection,
   CommandInteraction,
   EmbedBuilder,
@@ -6,24 +7,24 @@ import {
   MessageFlags
 } from "discord.js";
 import { CommandType } from "../types/interfaces";
-import client from "../../index";
+import client from "../index";
 import error from "./error";
 
 export default async function checkCmdCooldown(
-  interaction: CommandInteraction | Message,
+  interaction: ChatInputCommandInteraction | Message,
   command: CommandType,
   prefix: string | null = null,
   args: string[] | null = null
 ): Promise<boolean | void> {
   try {
     const
-      userId = (interaction instanceof CommandInteraction ? interaction.user.id : interaction.author?.id),
+      userId = (interaction instanceof ChatInputCommandInteraction ? interaction.user.id : interaction.author?.id),
       mentionCommand = prefix
         ? `\`${prefix + command.data.name}${command.data.options?.some((a) => a.type === 1 && a.name === args?.[0])
           ? ` ${command.data.options.find((a) => a.name === args![0])!.name}`
           : ""
         }\``
-        : `</${command.data.name}${interaction instanceof CommandInteraction && interaction.options?.data.some((a) => a.type === 1)
+        : `</${command.data.name}${interaction instanceof ChatInputCommandInteraction && interaction.options.data.some((a) => a.type === 1)
           ? ` ${interaction.options.data.find((a) => a.type === 1)!.name}`
           : ""
         }:${command.data.id}>`;

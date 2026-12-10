@@ -2,6 +2,7 @@ import {
   ApplicationCommandOptionType,
   ApplicationCommandType,
   ChannelType,
+  ChatInputCommandInteraction,
   CommandInteraction,
   CommandInteractionOptionResolver,
   EmbedBuilder,
@@ -18,7 +19,7 @@ import HexToNumber from "../../functions/HexToNumber";
 import getAuthor from "../../utils/getAuthor";
 import EmbedData from "../../storage/embed";
 import response from "../../utils/response";
-import config from "../../../config";
+import config from "../../config";
 import error from "../../utils/error";
 
 const command: CommandType = {
@@ -74,8 +75,8 @@ const command: CommandType = {
       switch (Subcommand) {
         case "bot-channels": {
           const
-            whiteListChannel = interaction instanceof CommandInteraction && interaction.options instanceof CommandInteractionOptionResolver ? interaction.options.getChannel("white-list") : args![1],
-            blackListChannel = interaction instanceof CommandInteraction && interaction.options instanceof CommandInteractionOptionResolver ? interaction.options.getChannel("black-list") : args![2],
+            whiteListChannel = interaction instanceof ChatInputCommandInteraction ? interaction.options.getChannel("white-list") : args![1],
+            blackListChannel = interaction instanceof ChatInputCommandInteraction ? interaction.options.getChannel("black-list") : args![2],
             embed = new EmbedBuilder()
               .setAuthor({ name: "Admin Panel | bot-channels" })
               .setColor(HexToNumber(EmbedData.color.theme));
@@ -91,7 +92,7 @@ const command: CommandType = {
         default: {
           if (interaction instanceof Message) {
             const
-              prefix = config.discord.prefix,
+              prefix = config.prefix,
               embed = new EmbedBuilder()
                 .setTitle(`📋 لیست ساب‌کامندهای ${prefix}${command.data.name}`)
                 .setColor(HexToNumber(EmbedData.color.theme))

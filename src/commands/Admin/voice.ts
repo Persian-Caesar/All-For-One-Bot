@@ -18,7 +18,7 @@ import HexToNumber from "../../functions/HexToNumber";
 import EmbedData from "../../storage/embed";
 import response from "../../utils/response";
 import yesOrNo from "../../utils/yes-or-no";
-import config from "../../../config";
+import config from "../../config";
 import error from "../../utils/error";
 
 const command: CommandType = {
@@ -388,7 +388,7 @@ const command: CommandType = {
 
         default: {
           if (interaction instanceof Message) {
-            const prefix = config.discord.prefix,
+            const prefix = config.prefix,
               embed = new EmbedBuilder()
                 .setTitle(`📋 لیست ساب‌کامندهای ${prefix}${command.data.name}`)
                 .setColor(HexToNumber(EmbedData.color.theme))

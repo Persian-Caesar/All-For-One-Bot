@@ -1,7 +1,6 @@
 import {
   ApplicationCommandOptionType,
-  CommandInteraction,
-  CommandInteractionOptionResolver,
+  ChatInputCommandInteraction,
   EmbedBuilder,
   GuildChannel,
   GuildMember,
@@ -13,7 +12,7 @@ import { CommandType } from "../types/interfaces";
 import error from "./error";
 
 export default async function checkCmdPerms(
-  interaction: CommandInteraction | Message,
+  interaction: ChatInputCommandInteraction | Message,
   command: CommandType,
   prefix: string | null = null,
   args: string[] | null = null
@@ -25,12 +24,12 @@ export default async function checkCmdPerms(
           ? ` ${command.data.options.find((a) => a.name === args![0])!.name}`
           : ""
         }\``
-        : `</${command.data.name}${interaction instanceof CommandInteraction && interaction.options?.data.some((a) => a.type === 1)
+        : `</${command.data.name}${interaction instanceof ChatInputCommandInteraction && interaction.options?.data.some((a) => a.type === 1)
           ? ` ${interaction.options.data.find((a) => a.type === 1)!.name}`
           : ""
         }:${command.data.id}>`,
 
-      getSuncommand = interaction instanceof CommandInteraction && interaction.options instanceof CommandInteractionOptionResolver && interaction.options.getSubcommand(),
+      getSuncommand = interaction instanceof ChatInputCommandInteraction  && interaction.options.getSubcommand(),
       getSubcommandOptions = getSuncommand && command.data.options?.find(option =>
         option.type === ApplicationCommandOptionType.Subcommand && option.name === getSuncommand
       );
@@ -50,7 +49,7 @@ export default async function checkCmdPerms(
           )
           .setColor("Orange");
 
-        if (interaction instanceof CommandInteraction && !interaction.replied)
+        if (interaction instanceof ChatInputCommandInteraction && !interaction.replied)
           await interaction.reply({
             flags: MessageFlags.Ephemeral,
             embeds: [embed],
@@ -79,7 +78,7 @@ export default async function checkCmdPerms(
           .setDescription(`ببین پسر خوب تو دسترسی های لازم برای استفاده از کامند ${mentionCommand} رو نداری!!\nدسترسی های لازم: [${perms.toArray().map(a => `"${a}"`).join(", ")}]`)
           .setColor("Orange");
 
-        if (interaction instanceof CommandInteraction && !interaction.replied)
+        if (interaction instanceof ChatInputCommandInteraction && !interaction.replied)
           await interaction.reply({
             flags: MessageFlags.Ephemeral,
             embeds: [embed]

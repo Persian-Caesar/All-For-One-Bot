@@ -16,7 +16,7 @@ import os from "os";
 export default async (client: DiscordClient) => {
   try {
     const
-      { discord: { delete_commands, status_loop, token, prefix, status: { activity, presence, type } } } = client.config,
+      { discord: { status_loop, token, prefix, status: { activity, presence, type } } } = client.config,
       commands = client.commands
         .filter(cmd => cmd.only_slash)
         .map(cmd => cmd.data),
@@ -27,16 +27,15 @@ export default async (client: DiscordClient) => {
     post(`Updating ${String(commands.length).cyan} (/) command.`, "S");
 
     // Delete current (/)commands
-    if (delete_commands)
-      try {
-        const deleted = await rest.delete(
-          Routes.applicationCommands(client.user!.id)
-        ) as any;
-        post(`${String(deleted?.length).cyan} (/) commands successfully deleted.`.red, "S");
-      } catch (e: any) {
-        post("Failed to delete (/) commands.".red, "E", "red", "red");
-        error(e);
-      }
+    try {
+      const deleted = await rest.delete(
+        Routes.applicationCommands(client.user!.id)
+      ) as any;
+      post(`${String(deleted?.length).cyan} (/) commands successfully deleted.`.red, "S");
+    } catch (e: any) {
+      post("Failed to delete (/) commands.".red, "E", "red", "red");
+      error(e);
+    }
 
     // Create (/)commands
     try {
