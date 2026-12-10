@@ -1,6 +1,8 @@
 import clc from "cli-color";
 
-export default function post(message: string, type: "S" | "E" | "W" | "I" = "I") {
+export type LogType = "S" | "E" | "W" | "I";
+
+export default function post(message: string, type: LogType = "I"): void {
   const time = new Date().toLocaleString("en-GB", { hour12: false });
   const prefix =
     type === "S" ? clc.greenBright("[SUCCESS]") :

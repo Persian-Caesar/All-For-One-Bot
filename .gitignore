@@ -5,6 +5,7 @@ package-lock.json
 yarn.lock
 pnpm-lock.yaml
 quickdb.json
+data/
 *.zip
 *.rar
 project_snapshot.txt

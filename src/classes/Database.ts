@@ -1,14 +1,19 @@
 import { QuickDB } from "quick.db";
 
+/**
+ * Thin typed wrapper around QuickDB.
+ * All methods are async-safe and return predictable values.
+ */
 export default class Database {
-  constructor(public db: QuickDB) {}
+  constructor(public readonly db: QuickDB) {}
 
-  has(key: string) {
+  has(key: string): Promise<boolean> {
     return this.db.has(key);
   }
 
-  get<T = any>(key: string): Promise<T | null> {
-    return this.db.get(key);
+  async get<T = unknown>(key: string): Promise<T | null> {
+    const value = await this.db.get(key);
+    return (value as T) ?? null;
   }
 
   set<T>(key: string, value: T) {
@@ -21,6 +26,10 @@ export default class Database {
 
   add(key: string, amount: number) {
     return this.db.add(key, amount);
+  }
+
+  sub(key: string, amount: number) {
+    return this.db.sub(key, amount);
   }
 
   push<T>(key: string, value: T) {

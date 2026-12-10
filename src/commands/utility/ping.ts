@@ -1,4 +1,4 @@
-import { ApplicationCommandType, EmbedBuilder, Message } from "discord.js";
+import { ApplicationCommandType, EmbedBuilder } from "discord.js";
 import { CommandType } from "../../types";
 import { getGuildLanguage, t } from "../../utils/i18n";
 import { isSlash, reply } from "../../utils/helpers";
@@ -20,9 +20,12 @@ const command: CommandType = {
     const lang = await getGuildLanguage(client, interaction.guildId);
     const sent = await reply(interaction, { content: "..." });
 
-    const createdTimestamp = sent instanceof Message ? sent.createdTimestamp : sent.interaction.createdTimestamp;
+    const created =
+      "createdTimestamp" in interaction
+        ? interaction.createdTimestamp
+        : (interaction as any).createdTimestamp;
 
-    const latency = createdTimestamp - (isSlash(interaction) ? interaction.createdTimestamp : interaction.createdTimestamp);
+    const latency = sent.createdTimestamp - created;
     const api = Math.round(client.ws.ping);
 
     const embed = new EmbedBuilder()

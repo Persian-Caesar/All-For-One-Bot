@@ -1,56 +1,46 @@
 # Discord Manager Bot
 
 Professional **bilingual** (English + Persian) Discord server management bot.  
-Built with TypeScript • Clean architecture • Music-free
+TypeScript • Clean architecture • Predictable startup • Music-free
 
 ## Features
 
 ### Utility
 - `/ping` – Bot & API latency
-- `/help` – Command list (auto language)
+- `/help` – Command list (follows guild language)
 - `/serverinfo` – Server statistics
 - `/userinfo` – User information
 
 ### Moderation
-- `/ban` – Ban a member
-- `/kick` – Kick a member
-- `/timeout` – Timeout (mute) a member
-- `/clear` – Bulk delete messages
-- `/lock` – Lock / unlock channel
+- `/ban` • `/kick` • `/timeout` • `/clear` • `/lock`
 
 ### Admin
-- `/language` – Switch server language (`en` / `fa`)
+- `/language` – Set guild language (`en` / `fa`)
 
-## Language System
-Every guild can have its own language.  
-Use `/language lang:fa` or `/language lang:en`.  
-All responses, embeds and error messages automatically follow the selected language.
+## Language
+Each guild stores its own language. Use `/language`.  
+Translations live in `src/locales/en.ts` and `src/locales/fa.ts`.
 
 ## Quick Start
 
 ```bash
 cp .env.example .env
-# Add your bot token
+# set token=
 
 npm install
 npm run dev
 ```
 
-## Structure
+Production:
+
+```bash
+npm run build
+npm start
 ```
-src/
-├── classes/       # DiscordClient, Database
-├── commands/
-│   ├── moderation/
-│   ├── utility/
-│   └── admin/
-├── events/
-├── locales/       # en.ts + fa.ts
-├── types/
-├── utils/         # i18n, helpers, ...
-└── index.ts
-```
+
+## Documentation
+- **Foundation audit & standards:** [`docs/FOUNDATION.md`](docs/FOUNDATION.md)
 
 ## License
 BSD 3-Clause  
-Original concept inspired by Persian Caesar / Sobhan-SRZA projects.
+Inspired by Persian Caesar / Sobhan-SRZA projects.

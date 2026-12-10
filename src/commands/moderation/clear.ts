@@ -17,7 +17,14 @@ const command: CommandType = {
     type: ApplicationCommandType.ChatInput,
     default_member_permissions: new PermissionsBitField([PermissionFlagsBits.ManageMessages]),
     options: [
-      { name: "amount", description: "1-100", type: ApplicationCommandOptionType.Integer, required: true, min_value: 1, max_value: 100 } as any
+      {
+        name: "amount",
+        description: "1-100",
+        type: ApplicationCommandOptionType.Integer,
+        required: true,
+        min_value: 1,
+        max_value: 100
+      }
     ]
   },
   category: "moderation",
@@ -32,7 +39,7 @@ const command: CommandType = {
 
     let amount = isSlash(interaction)
       ? interaction.options.getInteger("amount", true)
-      : parseInt(args?.[0] || "10");
+      : parseInt(args?.[0] || "10", 10);
 
     if (isNaN(amount) || amount < 1) amount = 10;
     if (amount > 100) amount = 100;

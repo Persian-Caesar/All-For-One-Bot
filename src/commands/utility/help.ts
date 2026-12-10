@@ -1,7 +1,7 @@
 import { ApplicationCommandType, EmbedBuilder } from "discord.js";
 import { CommandType } from "../../types";
 import { getGuildLanguage, t } from "../../utils/i18n";
-import { isSlash, reply } from "../../utils/helpers";
+import { reply } from "../../utils/helpers";
 
 const command: CommandType = {
   data: {
@@ -22,9 +22,12 @@ const command: CommandType = {
 
     const categories = new Map<string, string[]>();
     for (const [, cmd] of client.commands) {
-      const cat = t(lang, `cat_${cmd.category}` as any) || cmd.category;
+      const catKey = `cat_${cmd.category}` as const;
+      const cat = t(lang, catKey as any) || cmd.category;
       if (!categories.has(cat)) categories.set(cat, []);
-      categories.get(cat)!.push(`\`/${cmd.data.name}\` – ${cmd.data.description.split(" / ")[lang === "fa" ? 1 : 0] || cmd.data.description}`);
+      const descParts = cmd.data.description.split(" / ");
+      const desc = lang === "fa" && descParts[1] ? descParts[1] : descParts[0];
+      categories.get(cat)!.push(`\`/${cmd.data.name}\` – ${desc}`);
     }
 
     const embed = new EmbedBuilder()

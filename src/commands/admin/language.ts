@@ -7,14 +7,16 @@ import {
 } from "discord.js";
 import { CommandType, Language } from "../../types";
 import { getGuildLanguage, t } from "../../utils/i18n";
-import { reply } from "../../utils/helpers";
+import { isSlash, reply } from "../../utils/helpers";
 
 const command: CommandType = {
   data: {
     name: "language",
     description: "Set server language / تنظیم زبان سرور",
     type: ApplicationCommandType.ChatInput,
-    default_member_permissions: new PermissionsBitField([PermissionFlagsBits.ManageGuild]),
+    default_member_permissions: new PermissionsBitField([
+      PermissionFlagsBits.ManageGuild
+    ]),
     options: [
       {
         name: "lang",
@@ -37,22 +39,32 @@ const command: CommandType = {
   async run(client, interaction, args) {
     if (!interaction.guild) return;
 
-    const langChoice = (isSlash => {
-      if (isSlash) return (interaction as any).options.getString("lang") as Language;
-      return (args?.[0] || "").toLowerCase() as Language;
-    })("commandName" in interaction);
+    const langChoice = (
+      isSlash(interaction)
+        ? interaction.options.getString("lang", true)
+        : (args?.[0] || "").toLowerCase()
+    ) as Language;
 
     if (!["en", "fa"].includes(langChoice)) {
       const current = await getGuildLanguage(client, interaction.guild.id);
-      return reply(interaction, { content: t(current, "langInvalid"), ephemeral: true });
+      return reply(interaction, {
+        content: t(current, "langInvalid"),
+        ephemeral: true
+      });
     }
 
-    if (client.db) {
-      const key = `guilds.${interaction.guild.id}`;
-      const current = (await client.db.get<any>(key)) || {};
-      current.language = langChoice;
-      await client.db.set(key, current);
+    if (!client.db) {
+      const current = await getGuildLanguage(client, interaction.guild.id);
+      return reply(interaction, {
+        content: t(current, "databaseUnavailable"),
+        ephemeral: true
+      });
     }
+
+    const key = `guilds.${interaction.guild.id}`;
+    const current = (await client.db.get<Record<string, unknown>>(key)) || {};
+    current.language = langChoice;
+    await client.db.set(key, current);
 
     await reply(interaction, {
       embeds: [
