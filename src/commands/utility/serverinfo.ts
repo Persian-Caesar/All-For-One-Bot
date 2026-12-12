@@ -4,40 +4,23 @@ import { getGuildLanguage, t } from "../../utils/i18n";
 import { Responder } from "../../infrastructure/respond/Responder";
 
 const command: CommandType = {
-  data: {
-    name: "serverinfo",
-    description: "Show server information / اطلاعات سرور",
-    type: ApplicationCommandType.ChatInput
-  },
-  category: "utility",
-  aliases: ["si", "server", "guild"],
-  cooldown: 8,
-  guildOnly: true,
-
+  data: { name: "serverinfo", description: "Show server information / اطلاعات سرور", type: ApplicationCommandType.ChatInput },
+  category: "utility", aliases: ["si", "server"], cooldown: 8, guildOnly: true,
   async run(client, ctx) {
     if (!ctx.guild) return;
     const lang = await getGuildLanguage(client, ctx.guild.id);
     const g = ctx.guild;
-    const text = g.channels.cache.filter((c) => c.type === ChannelType.GuildText).size;
-    const voice = g.channels.cache.filter((c) => c.type === ChannelType.GuildVoice).size;
-
-    const embed = new EmbedBuilder()
-      .setColor(0x5865f2)
-      .setTitle(t(lang, "serverInfoTitle"))
+    const embed = new EmbedBuilder().setColor(0x5865f2).setTitle(t(lang, "serverInfoTitle"))
       .setThumbnail(g.iconURL({ size: 256 }) || null)
       .addFields(
         { name: t(lang, "owner"), value: `<@${g.ownerId}>`, inline: true },
         { name: t(lang, "members"), value: `${g.memberCount}`, inline: true },
         { name: t(lang, "boostLevel"), value: `${g.premiumTier}`, inline: true },
-        { name: t(lang, "channels"), value: `💬 ${text} | 🔊 ${voice}`, inline: true },
+        { name: t(lang, "channels"), value: `${g.channels.cache.filter(c => c.type === ChannelType.GuildText).size}`, inline: true },
         { name: t(lang, "roles"), value: `${g.roles.cache.size}`, inline: true },
         { name: t(lang, "createdAt"), value: `<t:${Math.floor(g.createdTimestamp / 1000)}:R>`, inline: true }
-      )
-      .setFooter({ text: `ID: ${g.id}` })
-      .setTimestamp();
-
+      ).setFooter({ text: `ID: ${g.id}` }).setTimestamp();
     await Responder.from(ctx).embed(embed);
   }
 };
-
 export default command;

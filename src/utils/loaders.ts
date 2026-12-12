@@ -6,32 +6,19 @@ import post from "./post";
 import error from "./error";
 
 export function loadCommands(client: DiscordClient, dir: string): number {
-  if (!fs.existsSync(dir)) {
-    post(`Commands directory not found: ${dir}`, "W");
-    return 0;
-  }
-
+  if (!fs.existsSync(dir)) return 0;
   let count = 0;
-
   const walk = (current: string) => {
     for (const item of fs.readdirSync(current)) {
       const full = path.join(current, item);
-      if (fs.statSync(full).isDirectory()) {
-        walk(full);
-        continue;
-      }
+      if (fs.statSync(full).isDirectory()) { walk(full); continue; }
       if (!item.endsWith(".ts") && !item.endsWith(".js")) continue;
-
       try {
         delete require.cache[require.resolve(full)];
         const mod = require(full);
         const cmd: CommandType = mod.default || mod;
-        if (!cmd?.data?.name) {
-          post(`Skipped invalid command (missing data.name): ${full}`, "W");
-          continue;
-        }
+        if (!cmd?.data?.name) continue;
         client.registry.register(cmd);
-        // mirror on client.commands for backward compatibility
         client.commands.set(cmd.data.name, cmd);
         count++;
       } catch (e) {
@@ -40,74 +27,49 @@ export function loadCommands(client: DiscordClient, dir: string): number {
       }
     }
   };
-
   walk(dir);
   return count;
 }
 
 export function loadEvents(client: DiscordClient, dir: string): number {
-  if (!fs.existsSync(dir)) {
-    post(`Events directory not found: ${dir}`, "W");
-    return 0;
-  }
-
+  if (!fs.existsSync(dir)) return 0;
   let count = 0;
   const registered = new Set<string>();
-
   const walk = (current: string) => {
     for (const item of fs.readdirSync(current)) {
       const full = path.join(current, item);
-      if (fs.statSync(full).isDirectory()) {
-        walk(full);
-        continue;
-      }
+      if (fs.statSync(full).isDirectory()) { walk(full); continue; }
       if (!item.endsWith(".ts") && !item.endsWith(".js")) continue;
-
       try {
         delete require.cache[require.resolve(full)];
         const mod = require(full);
         const exported = mod.default || mod;
-
         let eventName: string;
         let once = false;
         let enabled = true;
-        let handler: (...args: any[]) => any;
+        let handler: (...a: any[]) => any;
 
         if (typeof exported === "function") {
           eventName = path.basename(item, path.extname(item));
           if (eventName === "ready") eventName = "clientReady";
           handler = exported.bind(null, client);
-        } else if (exported && typeof exported.execute === "function") {
-          const ev = exported as EventModule;
-          eventName = ev.name;
-          once = Boolean(ev.once);
-          enabled = ev.enabled !== false;
-          handler = ev.execute.bind(null, client);
-        } else {
-          post(`Skipped invalid event file: ${full}`, "W");
-          continue;
-        }
+        } else if (exported?.execute) {
+          eventName = exported.name;
+          once = Boolean(exported.once);
+          enabled = exported.enabled !== false;
+          handler = exported.execute.bind(null, client);
+        } else continue;
 
-        if (!enabled || client.config.disabledEvents.includes(eventName)) {
-          post(`Event disabled by config: ${eventName}`, "I");
-          continue;
+        if (!enabled || client.config.disabledEvents.includes(eventName)) continue;
+        if (registered.has(`${once}:${eventName}`)) {
+          post(`Duplicate listener for ${eventName}`, "W");
         }
-
-        const key = `${once ? "once" : "on"}:${eventName}:${full}`;
-        if (registered.has(`${once ? "once" : "on"}:${eventName}`)) {
-          post(`Duplicate listener for ${eventName} from ${full}`, "W");
-        }
-        registered.add(`${once ? "once" : "on"}:${eventName}`);
+        registered.add(`${once}:${eventName}`);
 
         const wrapped = async (...args: any[]) => {
-          try {
-            await handler(...args);
-          } catch (e) {
-            post(`Error in event ${eventName}`, "E");
-            error(e);
-          }
+          try { await handler(...args); }
+          catch (e) { post(`Error in event ${eventName}`, "E"); error(e); }
         };
-
         if (once) client.once(eventName, wrapped);
         else client.on(eventName, wrapped);
         count++;
@@ -117,7 +79,6 @@ export function loadEvents(client: DiscordClient, dir: string): number {
       }
     }
   };
-
   walk(dir);
   return count;
 }

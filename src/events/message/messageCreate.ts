@@ -1,32 +1,21 @@
 import { Message } from "discord.js";
 import DiscordClient from "../../classes/Client";
-import {
-  runMiddleware,
-  formatMiddlewareError
-} from "../../infrastructure/middleware";
+import { runMiddleware, formatMiddlewareError } from "../../infrastructure/middleware";
 import { Responder } from "../../infrastructure/respond/Responder";
 import error from "../../utils/error";
 
-export default async function messageCreate(
-  client: DiscordClient,
-  message: Message
-) {
+export default async function messageCreate(client: DiscordClient, message: Message) {
   if (message.author.bot || !message.guild) return;
 
   let prefix = client.config.prefix;
-  if (client.db) {
+  if (client.isDatabaseReady) {
     try {
-      const settings = await client.db.get<{ prefix?: string }>(
-        `guilds.${message.guild.id}`
-      );
-      if (settings?.prefix) prefix = settings.prefix;
-    } catch {
-      /* default */
-    }
+      const g = await client.repos.guild.getOrCreate(message.guild.id);
+      if (g.prefix) prefix = g.prefix;
+    } catch { /* default */ }
   }
 
   if (!message.content.startsWith(prefix)) return;
-
   const args = message.content.slice(prefix.length).trim().split(/ +/);
   const name = args.shift()?.toLowerCase();
   if (!name) return;
